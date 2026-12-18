@@ -1,0 +1,122 @@
+{
+  "id": "mi-edificio",
+  "name": "Nombre del edificio",
+  "subtitle": "Ciudad",
+  "address": "Calle y número",
+  "sources": {
+    "arq": "data/json/MiEdificio.json"
+  },
+  "resolution": 0.1,
+  "doorClose": 0.6,
+  "layers": {
+    "walls": [
+      "MUROS",
+      "TABIQUES"
+    ],
+    "openings": [
+      "CARPINTERIA",
+      "CARPINTERIAS"
+    ],
+    "stairs": [
+      "ESCALERAS"
+    ],
+    "toilets": [
+      "SANITARIOS"
+    ],
+    "elevators": [
+      "ASCENSORES"
+    ],
+    "columns": [
+      "ESTRUCTURA"
+    ]
+  },
+  "levels": [
+    {
+      "id": "pb",
+      "name": "Planta baja",
+      "short": "PB",
+      "ordinal": 0,
+      "elevation": 0,
+      "height": 3,
+      "source": "arq",
+      "bbox": [
+        0,
+        0,
+        60,
+        50
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "outline": [
+        2,
+        2,
+        58,
+        48
+      ]
+    },
+    {
+      "id": "p1",
+      "name": "Primer piso",
+      "short": "1",
+      "ordinal": 1,
+      "elevation": 3.2,
+      "height": 3,
+      "source": "arq",
+      "bbox": [
+        80,
+        0,
+        140,
+        50
+      ],
+      "offset": [
+        -80,
+        0
+      ],
+      "outline": [
+        2,
+        2,
+        58,
+        48
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "source": "arq",
+      "level": "pb",
+      "bbox": [
+        0,
+        0,
+        60,
+        50
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "layers": [
+        "TEXTOS"
+      ]
+    }
+  ],
+  "rename": {},
+  "connectors": [],
+  "stairs": [],
+  "edges": [],
+  "voids": [],
+  "passages": [],
+  "entrances": [
+    {
+      "level": "pb",
+      "at": [
+        10,
+        3
+      ],
+      "name": "Entrada principal"
+    }
+  ],
+  "annotations": [],
+  "landmarks": []
+}

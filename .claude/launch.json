@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "palacio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/serve.mjs",
+        "projects/palacio/site",
+        "5178"
+      ],
+      "port": 5178
+    }
+  ]
+}

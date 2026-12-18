@@ -1,0 +1,16 @@
+# Dependencias: se instalan con `cd tools; npm install`
+node_modules/
+
+# Derivados del DWG: se regeneran con tools/dwg2json.mjs y tools/render.mjs,
+# y pesan demasiado para GitHub (Ascensor.json pasa los 100 MB)
+data/json/
+data/preview/*.svg
+
+# Planos originales de AutoCAD: no se suben al repo (es público).
+# Para volver a correr el pipeline hay que copiarlos acá a mano.
+data/dwg/
+
+# Archivos locales
+.DS_Store
+Thumbs.db
+*.log
