@@ -1,6 +1,6 @@
 # MapearMuni: mapas 3D de edificios a partir de planos DWG
 
-Herramienta para armar un mapa interior en 3D de un edificio (plantas, buscador de oficinas, recorridos con opción sin escaleras, carteles QR de «usted está aquí») a partir de los planos de AutoCAD. Se pensó para el Palacio Municipal de San Miguel de Tucumán y sirve para cualquier otro edificio.
+Herramienta para armar un mapa interior en 3D de un edificio (plantas, buscador de oficinas, recorridos con opción sin escaleras) a partir de los planos de AutoCAD. Se pensó para el Palacio Municipal de San Miguel de Tucumán y sirve para cualquier otro edificio.
 
 - **Mapa publicado del Palacio:** https://claude.ai/artifact/R1E7pth8Q7Mhxn8a5May2k
 - **Investigación de referencia (mapear.tech y afines):** [reports/Mapear tech mapas 3D interiores.md](reports/Mapear%20tech%20mapas%203D%20interiores.md)
@@ -144,7 +144,7 @@ $env:PROBE="pa,40,46,0.5"; node tools/build.mjs projects/mi-edificio/config.json
 
 ## Licencias
 
-La lectura de DWG usa `@mlightcad/libredwg-web` (LibreDWG, GPL) **solo en el armado**: el mapa publicado no lo incluye. El visor usa three.js (MIT) y qrcode-generator (MIT) desde CDN.
+La lectura de DWG usa `@mlightcad/libredwg-web` (LibreDWG, GPL) **solo en el armado**: el mapa publicado no lo incluye. El visor usa three.js (MIT) desde CDN.
 
 
 ## Archivo, Grabadores y SITEC
@@ -182,7 +182,7 @@ Lo de altura (marquesina, árboles, parasoles) aparece al caminar; en el mapa qu
 - **Inicio**: «Partís desde …» con «Cambiar», **accesos rápidos** (Mesa de entradas, Atención al público, Baño más cercano, Estacionamiento; cada uno aparece sólo si existe en el edificio) y el directorio. «Baño más cercano» y «Mesa de entradas» eligen el más cercano por recorrido real, no en línea recta.
 - **Categorías** en una sola fila deslizable (rueda del mouse o dedo), sólo en el inicio y en los resultados.
 - **Nombres repetidos** (varios «Despacho», «Cultura»…): en la lista, la búsqueda, la ficha y el recorrido muestran «Junto a …», la vecina más cercana de nombre único (distinta para cada uno del grupo). Plano numerado para nombrarlos: `data/preview/pb_nombres_repetidos.png`.
-- **Ficha**: una acción principal (Cómo llegar) y tres chicas (Compartir, Estoy acá, Cartel QR).
+- **Ficha**: una acción principal (Cómo llegar) y dos chicas (Compartir, Estoy acá).
 - **Recorrido**: destino como título, «Desde … · cambiar», resumen «~N min · M m», Iniciar + Ver animado, pasos, Invertir/Compartir.
 - En la compu el panel mide lo que su contenido; al caminar se reduce al buscador («Mostrar el panel»). En el celular la hoja de abajo tiene una manija para achicarla.
 
@@ -195,7 +195,7 @@ Desde la ficha de un local: «Cómo llegar» → **Iniciar**. El visor pasa a mo
 - **Tarjeta de abajo**: minutos, metros que faltan y hora de llegada; «Desde … ›» para cambiar la partida; cámara desde arriba (por defecto, sin las plantas de encima y con muros cortados) o de persona; voz (speechSynthesis, es-AR, apagada por defecto); «Sin escaleras» si hay ascensor.
 - **Cómo se mueve tu posición**: «Teclado / Me muevo» (flechas, W A S D, joystick o tocar el piso: el visor proyecta tu posición sobre el recorrido y **recalcula** si te alejás más de 3 m por 1,5 s), «Mis pasos» (solo celulares: el acelerómetro cuenta pasos y cada paso avanza ~70 cm sobre el recorrido; botones −3 m / +3 m para corregir) y «Simular».
 - Al llegar al final de un tramo cambia de planta solo; al final, tarjeta «Llegaste» con «Terminar» y «Ver la ficha».
-- **Punto de partida**: cartel QR (`#desde-<id>`), entradas, «Estoy en…» (buscar una oficina) o «Marcar en el mapa».
+- **Punto de partida**: enlace `#desde-<id>`, entradas, «Estoy en…» (buscar una oficina) o «Marcar en el mapa».
 
 ### GPS (ubicación real)
 
@@ -207,7 +207,7 @@ El plano está calzado sobre el mapa: `config.json → geo` = un punto del plano
 
 Para otro edificio: buscar su contorno en OpenStreetMap y elegir una esquina del plano, su lat/lng y el giro del lado del plano que corresponde.
 
-Pendiente: brújula para orientar el mapa y carteles QR en pasillos para corregir la posición.
+Pendiente: brújula para orientar el mapa.
 
 Prueba local: `__dbg.sim(n)` avanza n cuadros (solo en localhost), útil con el panel del navegador oculto.
 
