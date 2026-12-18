@@ -13,7 +13,7 @@ Herramienta para armar un mapa interior en 3D de un edificio (plantas, buscador 
 | `viewer/index.html` | Visor único (three.js) que lee un `building.json`. Es el mismo para todos los edificios |
 | `projects/<edificio>/config.json` | Todo lo propio de cada edificio: capas, plantas, desplazamientos, nombres, ascensores, entradas y correcciones |
 | `projects/<edificio>/site/` | Carpeta lista para publicar: `index.html` + `building.json` |
-| `data/` | DWG originales (`data/dwg/`), JSON intermedios (`data/json/`) y vistas previas (`data/preview/`). En el repo solo están las vistas previas en PNG: los DWG y los JSON no se suben (ver `.gitignore`); para volver a correr el pipeline hay que copiar los DWG a `data/dwg/` |
+| `data/` | DWG originales (`data/dwg/`), JSON intermedios (`data/json/`) y vistas previas (`data/preview/`). En el repo están los DWG y las vistas previas en PNG; los JSON intermedios no se suben porque pesan demasiado (ver `.gitignore`) y se regeneran con `tools/dwg2json.mjs` |
 
 El visor no depende del edificio: cualquier `building.json` generado con el pipeline se puede abrir con el botón **Cargar edificio** del mapa publicado, o publicarse como un artefacto nuevo.
 

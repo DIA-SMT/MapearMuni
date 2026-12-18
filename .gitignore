@@ -6,10 +6,6 @@ node_modules/
 data/json/
 data/preview/*.svg
 
-# Planos originales de AutoCAD: no se suben al repo (es público).
-# Para volver a correr el pipeline hay que copiarlos acá a mano.
-data/dwg/
-
 # Archivos locales
 .DS_Store
 Thumbs.db
