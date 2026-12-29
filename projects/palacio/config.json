@@ -60,6 +60,9 @@
       "ESTRUCTURA_P BAJA",
       "ESTRUCTURA_P ALTA",
       "ESTRUCTURA subsuelo"
+    ],
+    "bays": [
+      "COCHERAS"
     ]
   },
   "edges": [
@@ -90,39 +93,27 @@
     {
       "level": "pb",
       "from": [
-        57.2,
+        59.2,
         36.5
       ],
       "to": [
         62.7,
         36.5
       ],
-      "note": "Atención ciudadana. Indicado por el usuario (diciembre de 2026)."
+      "note": "Atención ciudadana termina a la altura del borde de la escalera del hall: el frente se corrió 2 m hacia el este. Marcado por el usuario sobre la vista de caminata (diciembre de 2026)."
     },
     {
       "level": "pb",
       "from": [
-        57.2,
-        27
+        59.2,
+        26.9
       ],
       "to": [
-        58.4,
-        27
-      ],
-      "note": "Atención ciudadana. Indicado por el usuario (diciembre de 2026)."
-    },
-    {
-      "level": "pb",
-      "from": [
-        57.2,
-        27
-      ],
-      "to": [
-        57.2,
+        59.2,
         36.5
       ],
       "glass": true,
-      "note": "Ventanal de Atención ciudadana. Indicado por el usuario (diciembre de 2026); antepecho de 1,2 m estimado a ojo de su foto.",
+      "note": "Atención ciudadana termina a la altura del borde de la escalera del hall: el frente se corrió 2 m hacia el este. Marcado por el usuario sobre la vista de caminata (diciembre de 2026). Ventanal con antepecho de 1,2 m, estimado a ojo de su foto.",
       "sill": 1.2
     },
     {
@@ -331,6 +322,784 @@
       ],
       "glass": true,
       "note": "Separa el hueco de la escalera de la galería (el paso de x 11,72 lo abre donde desembarca). Hueco de la escalera recta de la entrada en planta alta (diciembre de 2026): el plano dibuja los peldaños como un bloque."
+    },
+    {
+      "level": "pb",
+      "from": [
+        11.4,
+        30.95
+      ],
+      "to": [
+        11.4,
+        35.9
+      ],
+      "glass": true,
+      "note": "Frente de la Sala de Prensa: sigue la línea del frente de la Dirección de Comunicación hasta la pared (fotos 14 y 16). El plano no la tiene. Según las fotos y las marcas del usuario (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        20.75,
+        20.4
+      ],
+      "to": [
+        30,
+        20.4
+      ],
+      "note": "Pared entre Compras y Contrataciones (al frente) y la Sala de reuniones (atrás). Posición estimada del contorno rojo del usuario (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        14,
+        26.1
+      ],
+      "to": [
+        15.05,
+        26.1
+      ],
+      "glass": true,
+      "note": "Mesa de entrada de Relaciones Internacionales: ventana del frente, a la derecha de la puerta (foto 17). Marcado por el usuario sobre la vista 3D (diciembre de 2026). Frente corrido hacia atrás (22 de diciembre de 2026): el usuario marcó con una línea dónde arranca la oficina, a la altura del frente de Planeamiento; la parte de adelante no existe."
+    },
+    {
+      "level": "pb",
+      "from": [
+        14,
+        22.6
+      ],
+      "to": [
+        14,
+        26.1
+      ],
+      "glass": true,
+      "note": "Mesa de entrada de Relaciones Internacionales: costado vidriado hacia el pasillo (foto 17). Ancho y largo estimados del contorno naranja. Marcado por el usuario sobre la vista 3D (diciembre de 2026). Frente corrido hacia atrás (22 de diciembre de 2026): el usuario marcó con una línea dónde arranca la oficina, a la altura del frente de Planeamiento; la parte de adelante no existe."
+    },
+    {
+      "level": "pb",
+      "from": [
+        14,
+        18.2
+      ],
+      "to": [
+        14,
+        22.6
+      ],
+      "note": "Mesa de entrada de Relaciones Internacionales: pared hacia el pasillo, después del tramo vidriado (foto 17). Estimada del contorno naranja. Marcado por el usuario sobre la vista 3D (diciembre de 2026). Largo corregido por el usuario con dos líneas sobre la vista 3D (22 de diciembre de 2026): la oficina llega hasta la altura de Jefe CISI."
+    },
+    {
+      "level": "pb",
+      "from": [
+        14,
+        18.2
+      ],
+      "to": [
+        16.3,
+        18.2
+      ],
+      "note": "Mesa de entrada de Relaciones Internacionales: fondo. Estimado del contorno naranja. Marcado por el usuario sobre la vista 3D (diciembre de 2026). Largo corregido por el usuario con dos líneas sobre la vista 3D (22 de diciembre de 2026): la oficina llega hasta la altura de Jefe CISI."
+    },
+    {
+      "level": "pb",
+      "from": [
+        30.15,
+        17.1
+      ],
+      "to": [
+        30.15,
+        18.1
+      ],
+      "note": "Se cierra el vano de la puerta que no existe entre Dirección de Despacho y la Sala de reuniones. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        35.05,
+        18
+      ],
+      "to": [
+        35.05,
+        19
+      ],
+      "note": "Se cierra el vano de la puerta que no existe entre Dirección de Despacho y Control de calidad. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        30.25,
+        17.1
+      ],
+      "to": [
+        30.25,
+        18.1
+      ],
+      "note": "Se cierra el vano de la puerta que no existe entre Dirección de Despacho y la Sala de reuniones. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        35.15,
+        18
+      ],
+      "to": [
+        35.15,
+        19
+      ],
+      "note": "Se cierra el vano de la puerta que no existe entre Dirección de Despacho y Control de calidad. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        36.9,
+        16
+      ],
+      "to": [
+        36.9,
+        20.3
+      ],
+      "note": "Pared entre las dos habitaciones del fondo de Innovación Tecnológica (contornos rojos); antes el plano tenía ahí un solo local, Control de calidad, que no existe. Posición estimada. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        47.5,
+        20.2
+      ],
+      "to": [
+        47.5,
+        25.95
+      ],
+      "note": "Pared que faltaba (rojo) entre la Secretaría de Cultura y el pasillo que va del hall al SUM; sigue la línea de la pared del fondo. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        62.55,
+        19.3
+      ],
+      "to": [
+        62.55,
+        26.8
+      ],
+      "note": "Cierre del lado este del baño de mujeres: el plano no trae esa pared y el local quedaba abierto al exterior. Tipo de pared sin confirmar."
+    },
+    {
+      "level": "pb",
+      "from": [
+        33.95,
+        45.95
+      ],
+      "to": [
+        34.9,
+        45.95
+      ],
+      "solid": true,
+      "note": "Gestión Financiera: paño ciego gris en el lugar de la segunda puerta del plano (foto 6)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        33.95,
+        46.05
+      ],
+      "to": [
+        34.9,
+        46.05
+      ],
+      "solid": true,
+      "note": "Gestión Financiera: paño ciego gris en el lugar de la segunda puerta del plano (foto 6)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        39.9,
+        42.55
+      ],
+      "to": [
+        39.9,
+        44.3
+      ],
+      "solid": true,
+      "note": "Enfermería: pared blanca a la derecha de la entrada (foto). Marcado por el usuario sobre la vista 3D, con foto de la entrada (22 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        39.9,
+        45.2
+      ],
+      "to": [
+        39.9,
+        45.95
+      ],
+      "glass": true,
+      "note": "Enfermería: paño fijo de vidrio con el cartel, a la izquierda de la puerta (foto). Marcado por el usuario sobre la vista 3D, con foto de la entrada (22 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        46.7,
+        45.95
+      ],
+      "to": [
+        47.75,
+        45.95
+      ],
+      "note": "Enfermería: cierra el lugar de la puerta vieja del plano, que queda contra el fondo macizo."
+    },
+    {
+      "level": "pb",
+      "from": [
+        46.7,
+        46.05
+      ],
+      "to": [
+        47.75,
+        46.05
+      ],
+      "note": "Enfermería: cierra el lugar de la puerta vieja del plano, que queda contra el fondo macizo."
+    },
+    {
+      "level": "pb",
+      "from": [
+        15.95,
+        46
+      ],
+      "to": [
+        16.4,
+        46
+      ],
+      "solid": true,
+      "note": "Pared al ras donde estaba el pilar, para que el frente no quede con un hueco."
+    },
+    {
+      "level": "pb",
+      "from": [
+        57.95,
+        46
+      ],
+      "to": [
+        58.4,
+        46
+      ],
+      "solid": true,
+      "note": "Pared al ras donde estaba el pilar, para que el frente no quede con un hueco."
+    },
+    {
+      "level": "pb",
+      "from": [
+        5.1,
+        7.57
+      ],
+      "to": [
+        49.2,
+        7.57
+      ],
+      "note": "Frente sobre Lavalle: en el plano son dos líneas finas entre los pilares (y 7,2 a 7,45), que el recorte del edificio dejaba afuera. Es pared, sin ventanas (confirmado por el usuario, 23 de diciembre de 2026).",
+      "solid": true
+    },
+    {
+      "level": "pb",
+      "from": [
+        23.8,
+        49.9
+      ],
+      "to": [
+        23.8,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        23.9,
+        49.9
+      ],
+      "to": [
+        23.9,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        28.35,
+        49.9
+      ],
+      "to": [
+        28.35,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        28.45,
+        49.9
+      ],
+      "to": [
+        28.45,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        31.45,
+        49.9
+      ],
+      "to": [
+        31.45,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        31.55,
+        49.9
+      ],
+      "to": [
+        31.55,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        35.05,
+        49.9
+      ],
+      "to": [
+        35.05,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        35.15,
+        49.9
+      ],
+      "to": [
+        35.15,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        39.68,
+        49.9
+      ],
+      "to": [
+        39.68,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        39.78,
+        49.9
+      ],
+      "to": [
+        39.78,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        44.18,
+        49.9
+      ],
+      "to": [
+        44.18,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        44.28,
+        49.9
+      ],
+      "to": [
+        44.28,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        47.6,
+        49.9
+      ],
+      "to": [
+        47.6,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        47.7,
+        49.9
+      ],
+      "to": [
+        47.7,
+        56.65
+      ],
+      "note": "Tabique prolongado. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        16.4,
+        56.65
+      ],
+      "to": [
+        53.2,
+        56.65
+      ],
+      "note": "Fondo nuevo. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026). Es pared, sin ventanas (confirmado por el usuario, 28 de diciembre de 2026).",
+      "solid": true
+    },
+    {
+      "level": "pb",
+      "from": [
+        16.4,
+        56.75
+      ],
+      "to": [
+        53.2,
+        56.75
+      ],
+      "note": "Fondo nuevo. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026). Es pared, sin ventanas (confirmado por el usuario, 28 de diciembre de 2026).",
+      "solid": true
+    },
+    {
+      "level": "pb",
+      "from": [
+        20.7,
+        49.4
+      ],
+      "to": [
+        20.7,
+        56.65
+      ],
+      "note": "Tabique interno de la Mesa de entrada general, prolongado como los demás hasta la línea de columnas (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        20.8,
+        49.4
+      ],
+      "to": [
+        20.8,
+        56.65
+      ],
+      "note": "Tabique interno de la Mesa de entrada general, prolongado como los demás hasta la línea de columnas (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        60.8,
+        54.5
+      ],
+      "to": [
+        60.8,
+        58.9
+      ],
+      "solid": true,
+      "note": "Pared de la caja de la escalera del sudeste (está en el plano, en la capa de escaleras); del otro lado queda el vacío del estacionamiento."
+    },
+    {
+      "level": "pb",
+      "from": [
+        60.9,
+        54.5
+      ],
+      "to": [
+        60.9,
+        58.9
+      ],
+      "solid": true,
+      "note": "Pared de la caja de la escalera del sudeste (está en el plano, en la capa de escaleras); del otro lado queda el vacío del estacionamiento."
+    },
+    {
+      "level": "pb",
+      "from": [
+        58.2,
+        58.75
+      ],
+      "to": [
+        60.9,
+        58.75
+      ],
+      "solid": true,
+      "note": "Pared de la caja de la escalera del sudeste (está en el plano, en la capa de escaleras); del otro lado queda el vacío del estacionamiento."
+    },
+    {
+      "level": "pb",
+      "from": [
+        58.2,
+        58.85
+      ],
+      "to": [
+        60.9,
+        58.85
+      ],
+      "solid": true,
+      "note": "Pared de la caja de la escalera del sudeste (está en el plano, en la capa de escaleras); del otro lado queda el vacío del estacionamiento."
+    },
+    {
+      "level": "pa",
+      "from": [
+        2,
+        66.95
+      ],
+      "to": [
+        71.9,
+        66.95
+      ],
+      "solid": true,
+      "note": "Pared norte del vacío del estacionamiento: está en el plano, pero el recorte del edificio la dejaba afuera (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        2,
+        67.05
+      ],
+      "to": [
+        71.9,
+        67.05
+      ],
+      "solid": true,
+      "note": "Pared norte del vacío del estacionamiento: está en el plano, pero el recorte del edificio la dejaba afuera (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        62.7,
+        15.25
+      ],
+      "to": [
+        71.8,
+        15.25
+      ],
+      "solid": true,
+      "note": "Línea del portón de Lavalle (el vano se abre con un paso). Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "ss",
+      "from": [
+        62.5,
+        15.25
+      ],
+      "to": [
+        71.8,
+        15.25
+      ],
+      "solid": true,
+      "note": "Fin del subsuelo hacia Lavalle. Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "pb",
+      "from": [
+        62.7,
+        15.35
+      ],
+      "to": [
+        71.8,
+        15.35
+      ],
+      "solid": true,
+      "note": "Línea del portón de Lavalle (el vano se abre con un paso). Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "ss",
+      "from": [
+        62.5,
+        15.35
+      ],
+      "to": [
+        71.8,
+        15.35
+      ],
+      "solid": true,
+      "note": "Fin del subsuelo hacia Lavalle. Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "pb",
+      "from": [
+        62.55,
+        46.2
+      ],
+      "to": [
+        62.55,
+        54.6
+      ],
+      "solid": true,
+      "note": "Pared ciega hacia el vacío del estacionamiento: el plano no dibuja ventanas (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        62.65,
+        46.2
+      ],
+      "to": [
+        62.65,
+        54.6
+      ],
+      "solid": true,
+      "note": "Pared ciega hacia el vacío del estacionamiento: el plano no dibuja ventanas (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        62.75,
+        46.2
+      ],
+      "to": [
+        62.75,
+        54.6
+      ],
+      "solid": true,
+      "note": "Pared ciega hacia el vacío del estacionamiento: el plano no dibuja ventanas (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        60.9,
+        54.45
+      ],
+      "to": [
+        62.8,
+        54.45
+      ],
+      "solid": true,
+      "note": "Pared ciega hacia el vacío del estacionamiento: el plano no dibuja ventanas (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        60.9,
+        54.55
+      ],
+      "to": [
+        62.8,
+        54.55
+      ],
+      "solid": true,
+      "note": "Pared ciega hacia el vacío del estacionamiento: el plano no dibuja ventanas (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        62.85,
+        46.2
+      ],
+      "to": [
+        62.85,
+        54.6
+      ],
+      "solid": true,
+      "note": "Pared ciega hacia el vacío del estacionamiento: el plano no dibuja ventanas (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        60.9,
+        54.65
+      ],
+      "to": [
+        62.85,
+        54.65
+      ],
+      "solid": true,
+      "note": "Pared ciega hacia el vacío del estacionamiento: el plano no dibuja ventanas (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        71.85,
+        25.8
+      ],
+      "to": [
+        71.85,
+        27
+      ],
+      "solid": true,
+      "note": "Une la pared este donde el plano corta en una columna (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        71.95,
+        25.8
+      ],
+      "to": [
+        71.95,
+        27
+      ],
+      "solid": true,
+      "note": "Une la pared este donde el plano corta en una columna (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        71.85,
+        45.8
+      ],
+      "to": [
+        71.85,
+        46.2
+      ],
+      "solid": true,
+      "note": "Une la pared este donde el plano corta en una columna (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        71.85,
+        55.9
+      ],
+      "to": [
+        71.85,
+        56.9
+      ],
+      "solid": true,
+      "note": "Une la pared este donde el plano corta en una columna (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        71.95,
+        55.9
+      ],
+      "to": [
+        71.95,
+        56.9
+      ],
+      "solid": true,
+      "note": "Une la pared este donde el plano corta en una columna (28 de diciembre de 2026)."
     }
   ],
   "voids": [
@@ -349,6 +1118,24 @@
         52.7
       ],
       "note": "Hueco de la escalera recta de la entrada en planta alta (diciembre de 2026): el plano dibuja los peldaños como un bloque."
+    },
+    {
+      "level": "pa",
+      "at": [
+        10,
+        63.2
+      ],
+      "note": "Vacío arriba de la rampa del estacionamiento: el techo está a la altura del de la planta alta. Marcado por el usuario sobre el plano (28 de diciembre de 2026).",
+      "walls": true
+    },
+    {
+      "level": "pa",
+      "at": [
+        36,
+        62.8
+      ],
+      "note": "Vacío al fondo, arriba del pasillo norte: el techo está a la altura del de la planta alta. Marcado por el usuario sobre el plano (28 de diciembre de 2026).",
+      "walls": true
     }
   ],
   "passages": [
@@ -591,28 +1378,28 @@
     {
       "level": "pb",
       "from": [
-        53.3,
-        42
+        53.35,
+        41.62
       ],
       "to": [
-        53.9,
-        42
+        53.35,
+        42.38
       ],
-      "width": 0.9,
+      "width": 0.5,
       "note": "Puerta de Archivos al hall este (marca blanca). Marcado por el usuario sobre la caja de Adm. gral. (diciembre de 2026).",
       "leaf": true
     },
     {
       "level": "pb",
       "from": [
-        53.3,
-        39.2
+        53.35,
+        38.82
       ],
       "to": [
-        53.9,
-        39.2
+        53.35,
+        39.6
       ],
-      "width": 0.9,
+      "width": 0.5,
       "note": "Puerta al hall este del paso que lleva a Cultura y al recuadro verde (marca blanca). Marcado por el usuario sobre la caja de Adm. gral. (diciembre de 2026).",
       "leaf": true
     },
@@ -633,15 +1420,15 @@
     {
       "level": "pb",
       "from": [
-        56.9,
+        58.9,
         28
       ],
       "to": [
-        57.5,
+        59.5,
         28
       ],
       "width": 1,
-      "note": "Puerta de Atención ciudadana, en la punta sur del ventanal (marca blanca). Marcado por el usuario sobre la caja de Adm. gral. (diciembre de 2026).",
+      "note": "Puerta de Atención ciudadana, en la punta sur del ventanal (marca blanca). Marcado por el usuario sobre la caja de Adm. gral. (diciembre de 2026). Corrida junto con el frente.",
       "leaf": true
     },
     {
@@ -733,7 +1520,7 @@
         26.95
       ],
       "to": [
-        14.6,
+        13.85,
         26.95
       ],
       "width": 0.5,
@@ -853,20 +1640,6 @@
     {
       "level": "pb",
       "from": [
-        40.1,
-        25.98
-      ],
-      "to": [
-        41,
-        25.98
-      ],
-      "width": 0.5,
-      "leaf": true,
-      "note": "Puerta de Dpto. edificación. Puerta en el ventanal, al principio del frente (posición aproximada). Indicado por el usuario (diciembre de 2026)."
-    },
-    {
-      "level": "pb",
-      "from": [
         49.3,
         25.98
       ],
@@ -877,20 +1650,6 @@
       "width": 0.5,
       "leaf": true,
       "note": "Puerta de CES. Puerta en el ventanal, al principio del frente (posición aproximada). Indicado por el usuario (diciembre de 2026)."
-    },
-    {
-      "level": "pb",
-      "from": [
-        17,
-        26.08
-      ],
-      "to": [
-        17.9,
-        26.08
-      ],
-      "width": 0.5,
-      "leaf": true,
-      "note": "Puerta de CISI. Puerta en el ventanal, al principio del frente (posición aproximada). Indicado por el usuario (diciembre de 2026)."
     },
     {
       "level": "pa",
@@ -1253,34 +2012,6 @@
     {
       "level": "pa",
       "from": [
-        7.45,
-        23.83
-      ],
-      "to": [
-        8.35,
-        23.83
-      ],
-      "width": 0.7,
-      "leaf": true,
-      "note": "Puerta aproximada de PA-62 hacia la circulación: el plano no dibuja su entrada (diciembre de 2026)."
-    },
-    {
-      "level": "pa",
-      "from": [
-        8.8,
-        24.08
-      ],
-      "to": [
-        8.8,
-        24.98
-      ],
-      "width": 1.1,
-      "leaf": true,
-      "note": "Puerta aproximada de PA-63 hacia PA-62: el plano no dibuja su entrada (diciembre de 2026)."
-    },
-    {
-      "level": "pa",
-      "from": [
         7.25,
         30.83
       ],
@@ -1459,6 +2190,1018 @@
       "width": 0.5,
       "leaf": true,
       "note": "Puerta aproximada de PA-111 hacia la circulación: el plano no dibuja su entrada (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        19.8,
+        26.08
+      ],
+      "to": [
+        20.6,
+        26.08
+      ],
+      "width": 0.5,
+      "leaf": true,
+      "note": "Puerta de Planeamiento y Presupuesto, a la izquierda del mostrador (foto 13). Posición aproximada. Según las fotos y las marcas del usuario (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        11.4,
+        34.75
+      ],
+      "to": [
+        11.4,
+        35.65
+      ],
+      "width": 0.5,
+      "leaf": true,
+      "note": "Puerta de la Sala de Prensa, en la punta del frente, contra la pared (fotos 14 y 16). Según las fotos y las marcas del usuario (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        46.4,
+        25.98
+      ],
+      "to": [
+        47.3,
+        25.98
+      ],
+      "width": 0.5,
+      "leaf": true,
+      "note": "Puerta de la Secretaría de Cultura hacia el hall, pegada al pasillo como en la foto 8. Posición aproximada."
+    },
+    {
+      "level": "pb",
+      "from": [
+        40.8,
+        30.4
+      ],
+      "to": [
+        41.7,
+        30.4
+      ],
+      "width": 0.6,
+      "leaf": true,
+      "note": "Puerta de Ingresos Municipales, a la izquierda de las ventanas (foto 10). Posición aproximada. Según las fotos y las marcas del usuario (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        53.3,
+        33.1
+      ],
+      "to": [
+        53.3,
+        33.95
+      ],
+      "width": 0.6,
+      "leaf": true,
+      "note": "Puerta de Planificación y Control de Espacios Verdes, en la punta del frente (foto 6). Posición aproximada. Según las fotos y las marcas del usuario (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        11,
+        25
+      ],
+      "to": [
+        11,
+        25.9
+      ],
+      "width": 0.6,
+      "leaf": true,
+      "note": "Puerta de la Mesa de entrada de Comunicaciones, al principio del pasillo (fotos 17 y 18). Posición aproximada. Según las fotos y las marcas del usuario (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        15.1,
+        26.1
+      ],
+      "to": [
+        15.9,
+        26.1
+      ],
+      "width": 0.6,
+      "leaf": true,
+      "note": "Puerta de la Mesa de entrada de Relaciones Internacionales, hacia el hall, a la izquierda de su ventana (foto 17). Posición aproximada. Frente corrido hacia atrás (22 de diciembre de 2026): el usuario marcó con una línea dónde arranca la oficina, a la altura del frente de Planeamiento; la parte de adelante no existe."
+    },
+    {
+      "level": "pb",
+      "from": [
+        13.8,
+        26.95
+      ],
+      "to": [
+        15.85,
+        26.95
+      ],
+      "width": 0.6,
+      "early": true,
+      "note": "Mesa de entrada de Relaciones Internacionales: sigue hacia el fondo, sin la línea que cerraba el local chico del plano. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        14.65,
+        26.6
+      ],
+      "to": [
+        14.65,
+        28.45
+      ],
+      "width": 0.5,
+      "early": true,
+      "note": "Mesa de entrada de Relaciones Internacionales: es más ancha que el local chico del plano; se saca su costado viejo. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        35.35,
+        20.3
+      ],
+      "to": [
+        36.8,
+        20.3
+      ],
+      "width": 0.6,
+      "early": true,
+      "note": "Pared que no va (verde): la Secretaría de Innovación Tecnológica sigue hacia el fondo. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        36.9,
+        18
+      ],
+      "to": [
+        36.9,
+        18.9
+      ],
+      "width": 0.5,
+      "leaf": true,
+      "note": "Puerta por la que se pasa a la otra oficina de Innovación Tecnológica (celeste). Posición aproximada. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        39.95,
+        12.55
+      ],
+      "to": [
+        48.95,
+        12.55
+      ],
+      "width": 0.8,
+      "early": true,
+      "note": "SUM: un solo salón, sin la pared entre S.O.N. y Asesoría téc. / Espera del plano. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        44.45,
+        12.9
+      ],
+      "to": [
+        44.45,
+        15.75
+      ],
+      "width": 0.7,
+      "early": true,
+      "note": "SUM: un solo salón, sin la pared entre Asesoría téc. y Espera del plano. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        48.05,
+        16.4
+      ],
+      "to": [
+        48.75,
+        16.4
+      ],
+      "width": 0.4,
+      "leaf": true,
+      "note": "Puerta del SUM (azul), al final del pasillo que entra desde el hall. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        60.42,
+        19.95
+      ],
+      "to": [
+        60.42,
+        26.65
+      ],
+      "width": 3.95,
+      "early": true,
+      "note": "Baño de mujeres: el plano lo trae lleno de tabiques y artefactos y no llegaba a armarse como local. Se limpia el interior para que sea un local con nombre y recorrido; los boxes no se dibujan."
+    },
+    {
+      "level": "pb",
+      "from": [
+        20.75,
+        46.5
+      ],
+      "to": [
+        20.75,
+        48.2
+      ],
+      "width": 0.5,
+      "early": true,
+      "note": "Mesa de entrada general: los dos locales del plano son una sola oficina; la única puerta de la foto es la de la derecha. La abertura interna es supuesta."
+    },
+    {
+      "level": "pb",
+      "from": [
+        14.4,
+        28.3
+      ],
+      "to": [
+        16,
+        28.3
+      ],
+      "width": 0.6,
+      "early": true,
+      "note": "Mesa de entrada de Relaciones Internacionales: el local chico del plano, adelante de todo, no existe; se saca su frente. Frente corrido hacia atrás (22 de diciembre de 2026): el usuario marcó con una línea dónde arranca la oficina, a la altura del frente de Planeamiento; la parte de adelante no existe."
+    },
+    {
+      "level": "pb",
+      "from": [
+        39.9,
+        44.3
+      ],
+      "to": [
+        39.9,
+        45.2
+      ],
+      "width": 0.5,
+      "leaf": true,
+      "note": "Entrada de la Enfermería: puerta de vidrio con marco blanco que cruza el pasillo, al lado de Gestión Financiera (foto). Marcado por el usuario sobre la vista 3D, con foto de la entrada (22 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        44.7,
+        46
+      ],
+      "to": [
+        45.5,
+        46
+      ],
+      "width": 0.5,
+      "leaf": true,
+      "note": "Enfermería: puerta del segundo local hacia el pasillo interno (rojo). Marcado por el usuario sobre la vista 3D, con foto de la entrada (22 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        57.75,
+        36.25
+      ],
+      "to": [
+        58.55,
+        36.25
+      ],
+      "width": 0.7,
+      "early": true,
+      "note": "Restos del pilar que el plano dibuja frente a la Secretaría de Atención Ciudadana y que no existe."
+    },
+    {
+      "level": "pb",
+      "from": [
+        29.7,
+        26.65
+      ],
+      "to": [
+        30.8,
+        26.65
+      ],
+      "width": 0.6,
+      "early": true,
+      "note": "Resto de un pilar del frente sur del hall que no existe (usuario, diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        44.05,
+        26.75
+      ],
+      "to": [
+        45.05,
+        26.75
+      ],
+      "width": 0.4,
+      "early": true,
+      "note": "Resto de un pilar del frente sur del hall que no existe (usuario, diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        34.7,
+        26.3
+      ],
+      "to": [
+        35.25,
+        26.3
+      ],
+      "width": 0.3,
+      "early": true,
+      "note": "Resto de un pilar del frente sur del hall que no existe (usuario, diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        20.6,
+        26.3
+      ],
+      "to": [
+        21.05,
+        26.3
+      ],
+      "width": 0.3,
+      "early": true,
+      "note": "Resto de un pilar del frente sur del hall que no existe (usuario, diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        20.55,
+        46.36
+      ],
+      "to": [
+        21.15,
+        46.36
+      ],
+      "width": 0.48,
+      "early": true,
+      "note": "Resto de un pilar del frente norte del hall que no va (usuario, diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        29.75,
+        46.36
+      ],
+      "to": [
+        30.75,
+        46.36
+      ],
+      "width": 0.48,
+      "early": true,
+      "note": "Resto de un pilar del frente norte del hall que no va (usuario, diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        34.85,
+        46.36
+      ],
+      "to": [
+        35.05,
+        46.36
+      ],
+      "width": 0.48,
+      "early": true,
+      "note": "Resto de un pilar del frente norte del hall que no va (usuario, diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        39.45,
+        46.36
+      ],
+      "to": [
+        39.58,
+        46.36
+      ],
+      "width": 0.48,
+      "early": true,
+      "note": "Resto de un pilar del frente norte del hall que no va (usuario, diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        53.05,
+        46.36
+      ],
+      "to": [
+        53.18,
+        46.36
+      ],
+      "width": 0.48,
+      "early": true,
+      "note": "Resto de un pilar del frente norte del hall que no va (usuario, diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        6.45,
+        37
+      ],
+      "to": [
+        7.45,
+        37
+      ],
+      "width": 0.66,
+      "early": true,
+      "note": "Resto de una línea en diagonal del plano junto a la Sala de Prensa: quedaba como una pared en zigzag en la entrada."
+    },
+    {
+      "level": "pb",
+      "from": [
+        16.9,
+        19.9
+      ],
+      "to": [
+        20.5,
+        19.9
+      ],
+      "width": 0.45,
+      "early": true,
+      "note": "Jefe CISI ya no existe: su espacio es parte de Planeamiento y Presupuesto, que llega hasta la pared del pasillo. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        16.25,
+        19.87
+      ],
+      "to": [
+        16.95,
+        19.87
+      ],
+      "width": 0.2,
+      "early": true,
+      "note": "Jefe CISI ya no existe: su espacio es parte de Planeamiento y Presupuesto, que llega hasta la pared del pasillo. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        16.45,
+        16.5
+      ],
+      "to": [
+        18.6,
+        16.5
+      ],
+      "width": 0.35,
+      "early": true,
+      "note": "Jefe CISI ya no existe: su espacio es parte de Planeamiento y Presupuesto, que llega hasta la pared del pasillo. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        18.4,
+        16.4
+      ],
+      "to": [
+        18.4,
+        19.95
+      ],
+      "width": 0.35,
+      "early": true,
+      "note": "Jefe CISI ya no existe: su espacio es parte de Planeamiento y Presupuesto, que llega hasta la pared del pasillo. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        26.65,
+        15.7
+      ],
+      "to": [
+        27.65,
+        15.7
+      ],
+      "width": 0.8,
+      "leaf": true,
+      "note": "Puerta de la Sala de reuniones, hacia el pasillo de atrás. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        7.05,
+        36.75
+      ],
+      "to": [
+        7.05,
+        37.88
+      ],
+      "width": 1.1,
+      "note": "Dos diagonales del encuentro de la cornisa sobre el hall de entrada: no son pared (diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        12.62,
+        37.25
+      ],
+      "to": [
+        13.02,
+        37.25
+      ],
+      "width": 0.15,
+      "note": "Resto de la línea del medio de la cornisa sobre el hall de entrada: no es pared (diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        5.55,
+        25.4
+      ],
+      "to": [
+        8.3,
+        25.4
+      ],
+      "width": 2.85,
+      "early": true,
+      "note": "Baño de planta alta junto a la galería oeste: el plano trae los artefactos y los tabiques en la capa de muros y salían como paredes rotas. Se limpia el interior; los boxes no se dibujan (diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        8.62,
+        25.4
+      ],
+      "to": [
+        11.35,
+        25.4
+      ],
+      "width": 2.85,
+      "early": true,
+      "note": "Baño de planta alta junto a la galería oeste: el plano trae los artefactos y los tabiques en la capa de muros y salían como paredes rotas. Se limpia el interior; los boxes no se dibujan (diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        2.35,
+        63.2
+      ],
+      "to": [
+        29.8,
+        63.2
+      ],
+      "width": 0.45,
+      "early": true,
+      "note": "Flecha que indica la pendiente de la rampa del estacionamiento, dibujada en planta alta con líneas de muro: no son paredes (diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        2.3,
+        63.4
+      ],
+      "to": [
+        5.4,
+        66.25
+      ],
+      "width": 0.45,
+      "early": true,
+      "note": "Flecha que indica la pendiente de la rampa del estacionamiento, dibujada en planta alta con líneas de muro: no son paredes (diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        2.3,
+        63
+      ],
+      "to": [
+        5.4,
+        60.45
+      ],
+      "width": 0.45,
+      "early": true,
+      "note": "Flecha que indica la pendiente de la rampa del estacionamiento, dibujada en planta alta con líneas de muro: no son paredes (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        1.9,
+        33.25
+      ],
+      "to": [
+        1.9,
+        34.25
+      ],
+      "width": 0.7,
+      "leaf": true,
+      "note": "Puerta del cajero automático, desde la vereda de 9 de Julio. Marcado por el usuario sobre el plano (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        14.85,
+        49.95
+      ],
+      "to": [
+        15.75,
+        49.95
+      ],
+      "width": 0.7,
+      "leaf": true,
+      "note": "Puerta del local de atrás de VIP Grandes contribuyentes (PB-63), en la punta este de la pared. Marcado por el usuario sobre el plano (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        16.5,
+        49.8
+      ],
+      "to": [
+        20.6,
+        49.8
+      ],
+      "width": 0.62,
+      "early": true,
+      "note": "Fondo viejo. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        20.85,
+        49.8
+      ],
+      "to": [
+        23.7,
+        49.8
+      ],
+      "width": 0.62,
+      "early": true,
+      "note": "Fondo viejo. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        25.5,
+        49.8
+      ],
+      "to": [
+        28.3,
+        49.8
+      ],
+      "width": 0.62,
+      "early": true,
+      "note": "Fondo viejo. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        28.55,
+        49.8
+      ],
+      "to": [
+        31.4,
+        49.8
+      ],
+      "width": 0.62,
+      "early": true,
+      "note": "Fondo viejo. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        31.65,
+        49.8
+      ],
+      "to": [
+        34.95,
+        49.8
+      ],
+      "width": 0.62,
+      "early": true,
+      "note": "Fondo viejo. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        35.25,
+        49.8
+      ],
+      "to": [
+        39.6,
+        49.8
+      ],
+      "width": 0.62,
+      "early": true,
+      "note": "Fondo viejo. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        39.9,
+        49.8
+      ],
+      "to": [
+        44.1,
+        49.8
+      ],
+      "width": 0.62,
+      "early": true,
+      "note": "Fondo viejo. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        44.4,
+        49.8
+      ],
+      "to": [
+        47.5,
+        49.8
+      ],
+      "width": 0.62,
+      "early": true,
+      "note": "Fondo viejo. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        49.2,
+        49.8
+      ],
+      "to": [
+        53.1,
+        49.8
+      ],
+      "width": 0.62,
+      "early": true,
+      "note": "Fondo viejo. Las oficinas del norte llegan hasta la línea de columnas (y 56,7), no hasta y 50 como en el plano. Indicado por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        25.5,
+        56.86
+      ],
+      "to": [
+        25.5,
+        60.2
+      ],
+      "width": 0.5,
+      "early": true,
+      "note": "Pared suelta del plano sobre el estacionamiento: no va. Sobre el estacionamiento no hay piso de planta baja: es abierto hasta el techo de la planta alta. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        1.78,
+        60.4
+      ],
+      "to": [
+        1.78,
+        66.05
+      ],
+      "width": 0.5,
+      "note": "Entrada de autos abierta: en el plano es un portón de dos hojas. Pedido por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        2,
+        60.42
+      ],
+      "to": [
+        5,
+        60.42
+      ],
+      "width": 0.36,
+      "note": "Hoja del portón, que se veía como un vidrio. Entrada de autos abierta: en el plano es un portón de dos hojas. Pedido por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        2,
+        66.08
+      ],
+      "to": [
+        5,
+        66.08
+      ],
+      "width": 0.1,
+      "note": "Hoja del portón, que se veía como un vidrio. Entrada de autos abierta: en el plano es un portón de dos hojas. Pedido por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        3.9,
+        66.2
+      ],
+      "to": [
+        5,
+        66.2
+      ],
+      "width": 0.2,
+      "note": "Hoja del portón, que se veía como un vidrio. Entrada de autos abierta: en el plano es un portón de dos hojas. Pedido por el usuario (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        29.25,
+        59.75
+      ],
+      "to": [
+        29.25,
+        66.9
+      ],
+      "width": 0.5,
+      "early": true,
+      "note": "Línea suelta del plano sobre el vacío del estacionamiento (proyección de la rampa y cordón): no es pared (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        16.15,
+        60.08
+      ],
+      "to": [
+        29.3,
+        60.08
+      ],
+      "width": 0.55,
+      "early": true,
+      "note": "Línea suelta del plano sobre el vacío del estacionamiento (proyección de la rampa y cordón): no es pared (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        25.65,
+        59.1
+      ],
+      "to": [
+        25.65,
+        60.2
+      ],
+      "width": 0.4,
+      "early": true,
+      "note": "Línea suelta del plano sobre el vacío del estacionamiento (proyección de la rampa y cordón): no es pared (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        52,
+        59.6
+      ],
+      "to": [
+        64.1,
+        59.6
+      ],
+      "width": 1,
+      "early": true,
+      "note": "Línea suelta del plano sobre el vacío del estacionamiento (proyección de la rampa y cordón): no es pared (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        4.6,
+        66.55
+      ],
+      "to": [
+        71.7,
+        66.55
+      ],
+      "width": 0.35,
+      "early": true,
+      "note": "Línea suelta del plano pegada a la pared norte del vacío del estacionamiento: no es otra pared (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        67.32,
+        15
+      ],
+      "to": [
+        67.32,
+        45.95
+      ],
+      "width": 0.4,
+      "early": true,
+      "note": "Línea del plano (flecha de la rampa o proyección), no es pared. Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "pb",
+      "from": [
+        67.3,
+        15.3
+      ],
+      "to": [
+        70.9,
+        18.9
+      ],
+      "width": 0.4,
+      "early": true,
+      "note": "Línea del plano (flecha de la rampa o proyección), no es pared. Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "pb",
+      "from": [
+        70.65,
+        7.7
+      ],
+      "to": [
+        70.65,
+        66.9
+      ],
+      "width": 0.4,
+      "early": true,
+      "note": "Línea del plano (flecha de la rampa o proyección), no es pared. Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "pb",
+      "from": [
+        63.2,
+        45.75
+      ],
+      "to": [
+        71.5,
+        45.75
+      ],
+      "width": 0.4,
+      "early": true,
+      "note": "Línea del plano (flecha de la rampa o proyección), no es pared. Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "pb",
+      "from": [
+        63.2,
+        15.3
+      ],
+      "to": [
+        71.6,
+        15.3
+      ],
+      "width": 0.6,
+      "note": "Portón de dos hojas de la salida por Lavalle, abierto. Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "pb",
+      "from": [
+        63.42,
+        15.2
+      ],
+      "to": [
+        63.42,
+        19.4
+      ],
+      "width": 0.4,
+      "note": "Portón de dos hojas de la salida por Lavalle, abierto. Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "pb",
+      "from": [
+        71.62,
+        15.2
+      ],
+      "to": [
+        71.62,
+        19.5
+      ],
+      "width": 0.34,
+      "note": "Portón de dos hojas de la salida por Lavalle, abierto. Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "ss",
+      "from": [
+        71.6,
+        15.45
+      ],
+      "to": [
+        71.6,
+        19.6
+      ],
+      "width": 0.36,
+      "note": "Portón de dos hojas de la salida por Lavalle, abierto. Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "pb",
+      "from": [
+        47.5,
+        18.85
+      ],
+      "to": [
+        47.5,
+        19.75
+      ],
+      "width": 0.4,
+      "leaf": true,
+      "note": "S.O.C.: se entra por el pasillo al SUM. Marcado por el usuario sobre el plano (29 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "from": [
+        49.2,
+        20
+      ],
+      "to": [
+        49.2,
+        20.95
+      ],
+      "width": 0.4,
+      "leaf": true,
+      "note": "Dpto. electromecánica: se entra por el pasillo al SUM. Marcado por el usuario sobre el plano (29 de diciembre de 2026)."
     }
   ],
   "roof": {
@@ -1498,6 +3241,20 @@
         452,
         -199,
         494
+      ],
+      "also": [
+        [
+          62.8,
+          15.1,
+          72.3,
+          67.6
+        ],
+        [
+          1.7,
+          66,
+          4.6,
+          67.6
+        ]
       ]
     },
     {
@@ -1523,6 +3280,20 @@
         433.5,
         -199,
         494
+      ],
+      "also": [
+        [
+          62.8,
+          7.5,
+          72.3,
+          67.6
+        ],
+        [
+          1.7,
+          66,
+          4.6,
+          67.6
+        ]
       ]
     },
     {
@@ -1640,11 +3411,87 @@
       "b": {
         "level": "pb",
         "at": [
-          3.3,
-          57.6
+          3.4,
+          57.9
         ]
       },
       "note": "Escalera pegada a la rampa del estacionamiento: abajo arranca al final de la rampa, arriba llega a la bajada de planta baja. Confirmado por el usuario sobre el plano del subsuelo (diciembre de 2026)."
+    },
+    {
+      "type": "stairs",
+      "replace": true,
+      "note": "Escalera del hall central: se toma al pie del primer tramo y se deja al final del segundo, para subirla caminando escalón por escalón.",
+      "a": {
+        "level": "pb",
+        "at": [
+          14.9,
+          29.3
+        ]
+      },
+      "b": {
+        "level": "pa",
+        "at": [
+          14.9,
+          27.6
+        ]
+      }
+    },
+    {
+      "type": "stairs",
+      "replace": true,
+      "note": "Escalera del sudeste, del subsuelo a planta baja. Según las líneas del plano DWG (28 de diciembre de 2026).",
+      "a": {
+        "level": "ss",
+        "at": [
+          60.2,
+          55.1
+        ]
+      },
+      "b": {
+        "level": "pb",
+        "at": [
+          58.95,
+          55.2
+        ]
+      }
+    },
+    {
+      "type": "stairs",
+      "replace": true,
+      "note": "Escalera del sudeste, de planta baja a planta alta. Según las líneas del plano DWG (28 de diciembre de 2026).",
+      "a": {
+        "level": "pb",
+        "at": [
+          60.2,
+          55.2
+        ]
+      },
+      "b": {
+        "level": "pa",
+        "at": [
+          58.8,
+          55.2
+        ]
+      }
+    },
+    {
+      "type": "stairs",
+      "replace": true,
+      "note": "Escalera del norte: recta, con un descanso. Según las líneas del plano DWG (28 de diciembre de 2026).",
+      "a": {
+        "level": "pb",
+        "at": [
+          52.05,
+          9.5
+        ]
+      },
+      "b": {
+        "level": "pa",
+        "at": [
+          52.05,
+          15.4
+        ]
+      }
     }
   ],
   "stairs": [
@@ -1655,10 +3502,30 @@
         28.3
       ],
       "flights": 2,
-      "note": "Dos tramos con descanso sobre una columna, de hormigón con barandas de madera. Según las fotos del usuario (diciembre de 2026). El primer tramo arranca del lado del Hall Central y el segundo vuelve contra el lado de CISI (foto 1); se corrigió en diciembre de 2026.",
+      "note": "Dos tramos con descanso sobre una columna, de hormigón con barandas de madera. Según las fotos del usuario (diciembre de 2026). El primer tramo arranca del lado del Hall Central y el segundo vuelve contra el lado de CISI (foto 1); se corrigió en diciembre de 2026. Palabras de las contrahuellas, escalón con borde amarillo, fondo blanco y barandas: foto del usuario; dos palabras (7.ª y 9.ª) no se leen enteras y quedaron vacías.",
       "name": "Escalera del hall central",
       "style": "concrete",
-      "first": "+"
+      "first": "+",
+      "steps": [
+        13,
+        11
+      ],
+      "words": [
+        "",
+        "CONSTANCIA",
+        "ESFUERZO",
+        "DEDICACIÓN",
+        "SACRIFICIO",
+        "PROGRESO",
+        "VOLUNTAD",
+        "",
+        "ENERGÍA",
+        "",
+        "FUERZA",
+        "PASIÓN",
+        "PODER",
+        "ÉXITO"
+      ]
     },
     {
       "level": "pb",
@@ -1680,6 +3547,48 @@
       "width": 1.8,
       "note": "Un solo tramo recto: arranca del lado de la fachada y sube hacia el este hasta la planta alta. Corregido por el usuario (diciembre de 2026): no hay segundo tramo sobre la Radio Municipal. Maciza, de mármol, con parapetos blancos en vez de barandas: Visto en el video del recorrido del estacionamiento a la Dirección de IA (diciembre de 2026).",
       "rail": "wall"
+    },
+    {
+      "level": "ss",
+      "at": [
+        59.6,
+        56.66
+      ],
+      "flights": 2,
+      "first": "+",
+      "steps": [
+        7,
+        7
+      ],
+      "foot": 55.6,
+      "top": 57.65,
+      "land": 0.95,
+      "cross": [
+        58.35,
+        60.85
+      ],
+      "note": "Ida y vuelta: sube por la mitad este, descansa al norte y vuelve por la oeste, frente a la puerta. Según las líneas del plano DWG (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        59.65,
+        56.8
+      ],
+      "flights": 2,
+      "first": "+",
+      "steps": [
+        7,
+        7
+      ],
+      "foot": 55.65,
+      "top": 57.7,
+      "land": 0.95,
+      "cross": [
+        58.35,
+        60.85
+      ],
+      "note": "Ida y vuelta: sube por la mitad este, descansa al norte y vuelve por la oeste, frente a la puerta (la flecha del plano de planta alta). Según las líneas del plano DWG (28 de diciembre de 2026)."
     }
   ],
   "entrances": [
@@ -1726,13 +3635,17 @@
     {
       "level": "pb",
       "at": [
-        60,
+        60.9,
         31.7
       ],
-      "name": "Atención ciudadana",
+      "name": "Secretaría de Atención Ciudadana",
       "category": "public",
       "zone": "",
-      "src": "Indicado por el usuario (diciembre de 2026)."
+      "src": "Indicado por el usuario (diciembre de 2026).",
+      "alt": [
+        "Atención ciudadana",
+        "Atención al ciudadano"
+      ]
     },
     {
       "level": "pb",
@@ -1744,20 +3657,11 @@
       "category": "public",
       "zone": "",
       "alt": [
-        "Compras"
+        "Mesa general de entrada",
+        "Mesa de entradas"
       ],
-      "src": "Indicado por el usuario (diciembre de 2026)."
-    },
-    {
-      "level": "pb",
-      "at": [
-        22.35,
-        47.55
-      ],
-      "name": "Mesa de entrada general",
-      "category": "public",
-      "zone": "",
-      "src": "Indicado por el usuario (diciembre de 2026)."
+      "src": "El plano traía ahí dos locales, «Compras» y «Dirección». Indicado por el usuario con fotos del frente y marcas sobre la vista 3D (22 de diciembre de 2026).",
+      "keywords": "mesa entrada general expediente nota presentar tramite ventanilla"
     },
     {
       "level": "pb",
@@ -1778,9 +3682,13 @@
         46.65,
         22.55
       ],
-      "name": "Cultura",
+      "name": "Secretaría de Cultura",
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026).",
       "zone": "",
-      "src": "Indicado por el usuario (diciembre de 2026)."
+      "category": "office",
+      "alt": [
+        "Cultura"
+      ]
     },
     {
       "level": "pb",
@@ -1830,12 +3738,14 @@
         6.45,
         21.05
       ],
-      "name": "Comunicaciones",
-      "zone": "",
+      "name": "Mesa de entrada de Comunicaciones",
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026).",
+      "zone": "Subsecretaría de Prensa y Comunicación",
+      "category": "office",
       "alt": [
-        "Fiscalización"
-      ],
-      "src": "Indicado por el usuario (diciembre de 2026)."
+        "Comunicaciones",
+        "Prensa y Comunicación"
+      ]
     },
     {
       "level": "pb",
@@ -1843,12 +3753,14 @@
         3.95,
         28.85
       ],
-      "name": "Comunicaciones",
+      "name": "Dirección de Comunicación",
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026).",
       "zone": "",
+      "category": "office",
       "alt": [
-        "Fiscalización"
-      ],
-      "src": "Indicado por el usuario (diciembre de 2026)."
+        "Comunicaciones",
+        "Comunicación"
+      ]
     },
     {
       "level": "pb",
@@ -1919,12 +3831,14 @@
         37.45,
         21.7
       ],
-      "name": "SITEC",
+      "name": "Secretaría de Innovación Tecnológica",
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026).",
       "zone": "",
+      "category": "office",
       "alt": [
-        "Control bancario"
-      ],
-      "src": "El usuario lo corrigió: SITEC está donde el plano dice Control bancario (diciembre de 2026)."
+        "SITEC",
+        "Innovación Tecnológica"
+      ]
     },
     {
       "level": "pb",
@@ -1932,13 +3846,16 @@
         13.95,
         14.65
       ],
-      "name": "Pasillo de CISI",
+      "name": "Pasillo a otras secretarías",
       "category": "circulation",
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026).",
       "zone": "",
       "alt": [
-        "CISI"
+        "Pasillo de CISI",
+        "CISI",
+        "Pasillo de continuación"
       ],
-      "src": "El usuario: es un pasillo abierto hacia el Hall Central (diciembre de 2026)."
+      "note": "Sigue hacia el fondo, sube unos seis escalones y termina en la puerta de Personal."
     },
     {
       "level": "pb",
@@ -1959,13 +3876,13 @@
     {
       "level": "pb",
       "at": [
-        34.25,
-        58.65
+        3.3,
+        58.6
       ],
-      "name": "Pasillo norte",
+      "name": "Descanso de la bajada",
       "category": "circulation",
       "zone": "",
-      "src": "Circulación del lado norte. Al cerrar la Radio Municipal, el plano le pasaba el texto «Baño» a todo este espacio; se fija como pasillo (diciembre de 2026).",
+      "src": "Llegada de la escalera del estacionamiento. El resto de lo que era «Pasillo norte» es vacío sobre el estacionamiento. Sobre el estacionamiento no hay piso de planta baja: es abierto hasta el techo de la planta alta. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026).",
       "alt": []
     },
     {
@@ -1977,17 +3894,6 @@
       "name": "Circulación del estacionamiento",
       "category": "circulation",
       "src": "El triángulo que cerraba la línea diagonal es parte del estacionamiento, junto a la rampa (usuario, diciembre de 2026)."
-    },
-    {
-      "level": "pb",
-      "at": [
-        18.6,
-        23
-      ],
-      "name": "CISI",
-      "category": "office",
-      "zone": "",
-      "src": "Oficinas de CISI entre la pared de Archivo y el pasillo de CISI, con el ventanal hacia el hall. El nombre del plano quedó dentro de Archivo al sacar el pasillo (diciembre de 2026)."
     },
     {
       "level": "pb",
@@ -2020,6 +3926,433 @@
         ]
       ],
       "src": "Fotos del frente y confirmación del usuario (diciembre de 2026): el «Banco San Miguel» del plano es el cajero, con puerta a la vereda."
+    },
+    {
+      "level": "pb",
+      "at": [
+        51.05,
+        47.85
+      ],
+      "zone": "Secretaría de Atención Ciudadana",
+      "name": "Habilitación",
+      "category": "office",
+      "alt": [
+        "Habilitaciones",
+        "Atención al Ciudadano"
+      ],
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        54.75,
+        50.45
+      ],
+      "zone": "",
+      "name": "Patrimonial y Mantenimiento",
+      "category": "office",
+      "alt": [
+        "Patrimonial",
+        "Mantenimiento"
+      ],
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        49.95,
+        32.15
+      ],
+      "zone": "",
+      "name": "Planificación y Control de Espacios Verdes",
+      "category": "office",
+      "alt": [
+        "Planificación y control de servicios tercerizados de mantenimiento de espacios verdes",
+        "Espacios verdes"
+      ],
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        42.25,
+        22.65
+      ],
+      "zone": "",
+      "name": "Secretaría de Cultura",
+      "category": "office",
+      "alt": [
+        "Cultura"
+      ],
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        41.15,
+        31.75
+      ],
+      "zone": "",
+      "name": "Ingresos Municipales",
+      "category": "office",
+      "alt": [
+        "Secretaría de Ingresos Municipales"
+      ],
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        32.55,
+        23.35
+      ],
+      "zone": "Secretaría de Atención Ciudadana",
+      "name": "Dirección de Despacho",
+      "category": "office",
+      "alt": [
+        "Despacho",
+        "Atención al Ciudadano"
+      ],
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        25.45,
+        21.25
+      ],
+      "zone": "",
+      "name": "Dir. Gral. de Compras y Contrataciones",
+      "category": "office",
+      "alt": [
+        "Dirección General de Compras y Contrataciones",
+        "Compras",
+        "Contrataciones"
+      ],
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        19.7,
+        23
+      ],
+      "zone": "",
+      "name": "Subdir. de Planeamiento y Presupuesto",
+      "category": "office",
+      "alt": [
+        "Subdirección de Planeamiento y Presupuesto",
+        "Planeamiento",
+        "Presupuesto"
+      ],
+      "note": "Atiende por el mostrador que da al Hall Central, debajo de la escalera.",
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        9.2,
+        33.5
+      ],
+      "zone": "",
+      "name": "Sala de Prensa",
+      "category": "office",
+      "alt": [
+        "Prensa"
+      ],
+      "src": "Indicado por el usuario con fotos del frente y marcas sobre el mapa (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        15.1,
+        23
+      ],
+      "name": "Mesa de entrada de Relaciones Internacionales",
+      "category": "office",
+      "zone": "Dirección de Relaciones Institucionales Internacionales",
+      "alt": [
+        "Mesa de entrada de la Dirección de Relaciones Institucionales Internacionales",
+        "Relaciones Institucionales Internacionales"
+      ],
+      "src": "Es el local vidriado de la boca del pasillo (foto 17); su espacio real lo marcó el usuario en naranja sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        25.5,
+        18
+      ],
+      "name": "Sala de reuniones",
+      "category": "office",
+      "zone": "",
+      "alt": [
+        "Reuniones"
+      ],
+      "src": "Marcada con el 13 en rojo sobre el mapa, detrás de Compras y Contrataciones. Indicado por el usuario (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        38.4,
+        18.2
+      ],
+      "name": "Extensión de Innovación Tecnológica",
+      "category": "office",
+      "zone": "Secretaría de Innovación Tecnológica",
+      "alt": [
+        "Innovación Tecnológica",
+        "SITEC"
+      ],
+      "note": "Se entra por la Secretaría de Innovación Tecnológica, pasando al fondo.",
+      "src": "Control de calidad no existe: es parte de Innovación Tecnológica. El usuario no sabe el nombre exacto y pidió dejarlo como una extensión (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        44,
+        10
+      ],
+      "name": "SUM",
+      "category": "event",
+      "zone": "",
+      "alt": [
+        "Salón de usos múltiples",
+        "Salón de Usos Múltiples",
+        "Salón"
+      ],
+      "keywords": "sum salon usos multiples reuniones eventos capacitacion",
+      "note": "Se entra por el pasillo que sale del Hall Central, al lado de la Secretaría de Cultura.",
+      "src": "El plano tenía ahí S.O.N., Asesoría téc. y Espera. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        60.3,
+        17.6
+      ],
+      "name": "Baño de hombres",
+      "category": "restroom",
+      "zone": "",
+      "alt": [
+        "Baño",
+        "Baños",
+        "Sanitarios"
+      ],
+      "keywords": "baño hombres caballeros sanitario toilette",
+      "src": "El plano lo traía como «Personal». Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        59.2,
+        23.6
+      ],
+      "name": "Baño de mujeres",
+      "category": "restroom",
+      "zone": "",
+      "alt": [
+        "Baño",
+        "Baños",
+        "Sanitarios"
+      ],
+      "keywords": "baño mujeres damas sanitario toilette",
+      "src": "Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        48.4,
+        19
+      ],
+      "name": "Pasillo al SUM",
+      "category": "circulation",
+      "zone": "",
+      "alt": [],
+      "src": "Pasillo que entra desde el Hall Central, al lado de la Secretaría de Cultura, y termina en la puerta del SUM. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        48.25,
+        21.45
+      ],
+      "name": "Pasillo al SUM",
+      "category": "circulation",
+      "zone": "",
+      "alt": [],
+      "src": "Tramo del mismo pasillo, frente a las puertas del costado."
+    },
+    {
+      "level": "pb",
+      "at": [
+        26.95,
+        47.75
+      ],
+      "zone": "",
+      "alt": [
+        "Planeamiento y Presupuesto",
+        "Dirección de Planeamiento"
+      ],
+      "name": "Dirección de Planeamiento y Presupuesto",
+      "category": "office",
+      "keywords": "planeamiento presupuesto direccion",
+      "src": "El plano lo traía como «Secretaría». Indicado por el usuario con fotos del frente y marcas sobre la vista 3D (22 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        30.05,
+        47.85
+      ],
+      "zone": "",
+      "alt": [
+        "Planeamiento y Presupuesto",
+        "Dirección de Planeamiento"
+      ],
+      "name": "Dirección de Planeamiento y Presupuesto",
+      "category": "office",
+      "keywords": "planeamiento presupuesto direccion",
+      "src": "El plano lo traía como «Subdirección». Indicado por el usuario con fotos del frente y marcas sobre la vista 3D (22 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        33.35,
+        47.75
+      ],
+      "zone": "Secretaría General",
+      "alt": [
+        "Gestión Financiera Secretaría General",
+        "Gestión Financiera de la Secretaría General"
+      ],
+      "name": "Gestión Financiera",
+      "category": "office",
+      "keywords": "gestion financiera secretaria general",
+      "src": "El plano lo traía como «Despacho». Indicado por el usuario con fotos del frente y marcas sobre la vista 3D (22 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        37.05,
+        47.85
+      ],
+      "zone": "Secretaría General",
+      "alt": [
+        "Gestión Financiera Secretaría General",
+        "Gestión Financiera de la Secretaría General"
+      ],
+      "name": "Gestión Financiera",
+      "category": "office",
+      "keywords": "gestion financiera secretaria general",
+      "src": "El plano lo traía como «Despacho». Indicado por el usuario con fotos del frente y marcas sobre la vista 3D (22 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        43.5,
+        44.3
+      ],
+      "zone": "",
+      "alt": [
+        "Enfermera",
+        "Primeros auxilios"
+      ],
+      "name": "Enfermería",
+      "category": "public",
+      "keywords": "enfermeria enfermera primeros auxilios salud presion curacion",
+      "note": "Se entra por la puerta de vidrio que cruza el pasillo, al lado de Gestión Financiera.",
+      "src": "Sector de adelante de los dos locales, cerrado con la entrada de la foto. Marcado por el usuario sobre la vista 3D, con foto de la entrada (22 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        41.75,
+        47.85
+      ],
+      "zone": "",
+      "alt": [
+        "Enfermera",
+        "Primeros auxilios"
+      ],
+      "name": "Enfermería",
+      "category": "public",
+      "keywords": "enfermeria enfermera primeros auxilios salud presion curacion",
+      "note": "Se entra por la puerta de vidrio que cruza el pasillo, al lado de Gestión Financiera.",
+      "src": "El plano lo traía como «Despacho». Indicado por el usuario con fotos del frente y marcas sobre la vista 3D (22 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        45.95,
+        47.65
+      ],
+      "zone": "",
+      "alt": [
+        "Enfermera",
+        "Primeros auxilios"
+      ],
+      "name": "Enfermería",
+      "category": "public",
+      "keywords": "enfermeria enfermera primeros auxilios salud presion curacion",
+      "note": "Se entra por la puerta de vidrio que cruza el pasillo, al lado de Gestión Financiera.",
+      "src": "El plano lo traía como «Subdirección». Indicado por el usuario con fotos del frente y marcas sobre la vista 3D (22 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "at": [
+        7,
+        24.6
+      ],
+      "name": "Baños",
+      "category": "restroom",
+      "zone": "",
+      "alt": [
+        "Baño",
+        "Sanitarios"
+      ],
+      "keywords": "baño sanitario toilette",
+      "src": "El plano dibuja inodoros y lavatorios (diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "at": [
+        10,
+        24.6
+      ],
+      "name": "Baños",
+      "category": "restroom",
+      "zone": "",
+      "alt": [
+        "Baño",
+        "Sanitarios"
+      ],
+      "keywords": "baño sanitario toilette",
+      "src": "El plano dibuja inodoros y lavatorios (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "name": "S.O.C.",
+      "zone": "Dirección de Rentas Municipales",
+      "alt": [],
+      "category": "office",
+      "at": [
+        41.85,
+        18.35
+      ],
+      "src": "Nombre del plano."
+    },
+    {
+      "level": "pb",
+      "name": "S.O.C.",
+      "zone": "Dirección de Rentas Municipales",
+      "alt": [],
+      "category": "office",
+      "at": [
+        45.95,
+        17.55
+      ],
+      "src": "Ambiente de entrada de S.O.C.: la puerta marcada por el usuario da acá, y de acá se pasa al fondo. Marcado por el usuario sobre el plano (29 de diciembre de 2026)."
     }
   ],
   "landmarks": [
@@ -2097,26 +4430,53 @@
       "level": "ss",
       "kind": "ramp",
       "at": [
-        9.5,
+        17.8,
         63.3
       ],
       "from": [
         17,
-        63.3
+        62.98
       ],
       "to": [
         2.1,
-        63.3
+        62.98
       ],
-      "width": 8.6,
+      "width": 7.96,
       "name": "Rampa del estacionamiento",
       "category": "parking",
       "alt": [
         "Rampa",
-        "Rampa de autos"
+        "Rampa de autos",
+        "Entrada de autos"
       ],
-      "text": "Rampa de autos entre la calle y el subsuelo, del lado de la fachada.",
+      "text": "Rampa de autos entre la calle 9 de Julio y el subsuelo: es la entrada.",
       "src": "Confirmado por el usuario sobre el plano del subsuelo (diciembre de 2026)."
+    },
+    {
+      "id": "rampa-salida",
+      "level": "ss",
+      "kind": "ramp",
+      "at": [
+        67.3,
+        31.2
+      ],
+      "from": [
+        67.3,
+        30.3
+      ],
+      "to": [
+        67.3,
+        15.4
+      ],
+      "width": 8.5,
+      "name": "Salida de autos a Lavalle",
+      "category": "parking",
+      "alt": [
+        "Rampa de salida",
+        "Salida del estacionamiento"
+      ],
+      "text": "Rampa de autos que sube del subsuelo a la calle Lavalle: es la salida.",
+      "src": "Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG. El largo se tomó igual al de la rampa de entrada."
     },
     {
       "id": "escalera-estacionamiento",
@@ -2124,7 +4484,7 @@
       "kind": "flight",
       "list": false,
       "at": [
-        8.9,
+        9.7,
         57.95
       ],
       "path": [
@@ -2133,14 +4493,15 @@
           57.95
         ],
         [
-          2.6,
+          4.3,
           57.95
         ]
       ],
       "width": 2,
       "name": "Escalera del estacionamiento",
       "src": "Pegada al borde sur de la rampa; arriba llega a la bajada de planta baja. Confirmado por el usuario sobre el plano del subsuelo (diciembre de 2026). Ancha y maciza, con parapeto bajo del lado de la rampa: Visto en el video del recorrido del estacionamiento a la Dirección de IA (diciembre de 2026).",
-      "rail": "wall"
+      "rail": "wall",
+      "note": "Llega al descanso que marca el plano de planta baja, frente a la puerta doble. Según las líneas del plano DWG (28 de diciembre de 2026)."
     },
     {
       "id": "escalera-entrada-pa",
@@ -2156,6 +4517,39 @@
       ],
       "text": "Llegada de la escalera recta de la entrada; baja a la entrada principal (9 de Julio).",
       "src": "Escalera de la entrada confirmada por el usuario (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "id": "escalones-pasillo",
+      "at": [
+        13.25,
+        19
+      ],
+      "name": "Escalones del pasillo",
+      "kind": "steps",
+      "dir": [
+        0,
+        -1
+      ],
+      "len": 1.7,
+      "width": 1.4,
+      "n": 6,
+      "category": "circulation",
+      "keywords": "escalones escalera desnivel",
+      "text": "Unos seis escalones que suben hacia el fondo del pasillo. En el mapa el piso de atrás no está levantado.",
+      "src": "Escalera chica de unos seis escalones. Marcado por el usuario sobre la vista 3D (diciembre de 2026). Corridos al final de la pared de la Mesa de entrada, como en la foto 17."
+    },
+    {
+      "level": "pb",
+      "id": "mesa-cultura",
+      "kind": "table",
+      "list": false,
+      "at": [
+        42.2,
+        23.4
+      ],
+      "d": 1.3,
+      "src": "Mesa redonda en la Secretaría de Cultura. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
     }
   ],
   "rename": {
@@ -2214,6 +4608,22 @@
           47
         ],
         "note": "VIP Grandes contribuyentes: su frente es la pared del control de acceso, con los lectores de huella (usuario)."
+      },
+      {
+        "level": "pb",
+        "at": [
+          60.3,
+          17.6
+        ],
+        "note": "Baño de hombres: sin frente vidriado."
+      },
+      {
+        "level": "pb",
+        "at": [
+          59.2,
+          23.6
+        ],
+        "note": "Baño de mujeres: sin frente vidriado."
       }
     ],
     "note": "Todas las oficinas tienen frente vidriado hacia pasillos y halls, salvo la Dirección de IA. Indicado por el usuario (diciembre de 2026), coincide con el video del recorrido.",
@@ -2226,7 +4636,78 @@
           53.6,
           26.6
         ],
-        "note": "Frente hacia el hall de Dpto. edificación, Cultura y CES: en el plano es una pared doble."
+        "note": "Frente hacia el hall de Dpto. edificación, Cultura y CES: en el plano es una pared doble.",
+        "joins": true
+      },
+      {
+        "level": "pb",
+        "rect": [
+          10.7,
+          20.9,
+          11.7,
+          26
+        ],
+        "note": "Frente de la Mesa de entrada de Comunicaciones hacia el pasillo: antepecho y ventanas (fotos 17 y 18); en el plano es una pared gruesa."
+      },
+      {
+        "level": "pb",
+        "rect": [
+          16.45,
+          45.6,
+          17.45,
+          46.4
+        ],
+        "note": "Mesa de entrada general: donde el plano tiene una puerta, en la foto hay una ventanilla. Limpia el dibujo de la puerta y deja el paño de vidrio."
+      },
+      {
+        "level": "pb",
+        "rect": [
+          41,
+          45.7,
+          44,
+          46.3
+        ],
+        "note": "Enfermería: el frente de los dos locales sigue siendo de madera y vidrio aunque ahora dé al sector interno (se ve en la foto de la entrada)."
+      },
+      {
+        "level": "pb",
+        "rect": [
+          45.6,
+          45.7,
+          47.6,
+          46.3
+        ],
+        "note": "Enfermería: el frente de los dos locales sigue siendo de madera y vidrio aunque ahora dé al sector interno (se ve en la foto de la entrada)."
+      },
+      {
+        "level": "pb",
+        "rect": [
+          1.65,
+          36.6,
+          2.15,
+          39.3
+        ],
+        "note": "Costado de la entrada principal: todo vidrio, sin pared detrás (confirmado por el usuario, diciembre de 2026)."
+      },
+      {
+        "level": "pb",
+        "rect": [
+          1.65,
+          44,
+          2.15,
+          45.9
+        ],
+        "note": "Costado de la entrada principal: todo vidrio, sin pared detrás (confirmado por el usuario, diciembre de 2026)."
+      },
+      {
+        "level": "pb",
+        "rect": [
+          1.65,
+          46.4,
+          2.15,
+          52.3
+        ],
+        "note": "Ventanas a la calle pasando el pilar norte de la entrada: pared baja y vidrio, se ven también desde adentro (confirmado por el usuario, diciembre de 2026)."
       }
     ]
   },
@@ -2246,6 +4727,150 @@
         22.92
       ],
       "note": "Puerta vieja de SITEC: se mudó al ventanal."
+    },
+    {
+      "level": "pb",
+      "at": [
+        30.24,
+        17.24
+      ],
+      "note": "Puerta entre Dirección de Despacho y la Sala de reuniones: no existe. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        35.16,
+        18.12
+      ],
+      "note": "Puerta entre Dirección de Despacho y Control de calidad: no existe. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        44.49,
+        12.65
+      ],
+      "note": "Puerta vieja entre S.O.N. y Asesoría téc.: ahora es todo el SUM."
+    },
+    {
+      "level": "pb",
+      "at": [
+        45.98,
+        12.45
+      ],
+      "note": "Puerta vieja entre S.O.N. y Espera: ahora es todo el SUM."
+    },
+    {
+      "level": "pb",
+      "at": [
+        60.57,
+        20.81
+      ],
+      "note": "Puerta de un box del baño de mujeres: el interior no se dibuja."
+    },
+    {
+      "level": "pb",
+      "at": [
+        61.69,
+        20.81
+      ],
+      "note": "Puerta de un box del baño de mujeres: el interior no se dibuja."
+    },
+    {
+      "level": "pb",
+      "at": [
+        60.57,
+        24.53
+      ],
+      "note": "Puerta de un box del baño de mujeres: el interior no se dibuja."
+    },
+    {
+      "level": "pb",
+      "at": [
+        59.42,
+        24.53
+      ],
+      "note": "Puerta de un box del baño de mujeres: el interior no se dibuja."
+    },
+    {
+      "level": "pb",
+      "at": [
+        59.42,
+        20.81
+      ],
+      "note": "Puerta de un box del baño de mujeres: el interior no se dibuja."
+    },
+    {
+      "level": "pb",
+      "at": [
+        61.69,
+        24.53
+      ],
+      "note": "Puerta de un box del baño de mujeres: el interior no se dibuja."
+    },
+    {
+      "level": "pb",
+      "at": [
+        16.53,
+        46.05
+      ],
+      "note": "Mesa de entrada general: donde el plano tiene una puerta, en la foto hay una ventanilla."
+    },
+    {
+      "level": "pb",
+      "at": [
+        34.6,
+        46.05
+      ],
+      "note": "Gestión Financiera: donde el plano tiene una segunda puerta, en la foto 6 hay un paño ciego gris."
+    },
+    {
+      "level": "pb",
+      "at": [
+        47.69,
+        46.14
+      ],
+      "note": "Enfermería: la puerta del plano en la punta este ya no va; la puerta está del otro lado (rojo)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        20.79,
+        17.24
+      ],
+      "note": "Puerta vieja de la Sala de reuniones. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        18.39,
+        17.24
+      ],
+      "note": "Puerta de Jefe CISI, que ya no existe. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "at": [
+        9.1,
+        25.45
+      ],
+      "note": "Puerta de un box del baño de planta alta: el interior no se dibuja."
+    },
+    {
+      "level": "pa",
+      "at": [
+        10.4,
+        25.45
+      ],
+      "note": "Puerta de un box del baño de planta alta: el interior no se dibuja."
+    },
+    {
+      "level": "pa",
+      "at": [
+        11.17,
+        25.52
+      ],
+      "note": "Puerta de un box del baño de planta alta: el interior no se dibuja."
     }
   ],
   "noColumns": [
@@ -2264,6 +4889,158 @@
         31.1
       ],
       "note": "Pilar suelto en medio del hall central (dibujado doble en el plano): no existe. Indicado por el usuario (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        58.16,
+        36.21
+      ],
+      "note": "Pilar frente a la Secretaría de Atención Ciudadana: no existe. Indicado por el usuario (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        20.87,
+        31.09
+      ],
+      "note": "Pilar del frente sur del hall: no existe. Indicado por el usuario sobre la vista de caminata (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        20.87,
+        26.09
+      ],
+      "note": "Pilar del frente sur del hall: no existe. Indicado por el usuario sobre la vista de caminata (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        25.52,
+        26.09
+      ],
+      "note": "Pilar del frente sur del hall: no existe. Indicado por el usuario sobre la vista de caminata (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        35.12,
+        26.09
+      ],
+      "note": "Pilar del frente sur del hall: no existe. Indicado por el usuario sobre la vista de caminata (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        39.77,
+        26.09
+      ],
+      "note": "Pilar del frente sur del hall: no existe. Indicado por el usuario sobre la vista de caminata (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        16.19,
+        46.15
+      ],
+      "note": "Pilar del frente norte del hall: no va. Indicado por el usuario (diciembre de 2026). En sus fotos se ve pared al ras, no un pilar saliente."
+    },
+    {
+      "level": "pb",
+      "at": [
+        20.87,
+        46.15
+      ],
+      "note": "Pilar del frente norte del hall: no va. Indicado por el usuario (diciembre de 2026). En sus fotos se ve pared al ras, no un pilar saliente."
+    },
+    {
+      "level": "pb",
+      "at": [
+        25.52,
+        46.15
+      ],
+      "note": "Pilar del frente norte del hall: no va. Indicado por el usuario (diciembre de 2026). En sus fotos se ve pared al ras, no un pilar saliente."
+    },
+    {
+      "level": "pb",
+      "at": [
+        30.07,
+        46.15
+      ],
+      "note": "Pilar del frente norte del hall: no va. Indicado por el usuario (diciembre de 2026). En sus fotos se ve pared al ras, no un pilar saliente."
+    },
+    {
+      "level": "pb",
+      "at": [
+        30.47,
+        46.15
+      ],
+      "note": "Pilar del frente norte del hall: no va. Indicado por el usuario (diciembre de 2026). En sus fotos se ve pared al ras, no un pilar saliente."
+    },
+    {
+      "level": "pb",
+      "at": [
+        35.12,
+        46.15
+      ],
+      "note": "Pilar del frente norte del hall: no va. Indicado por el usuario (diciembre de 2026). En sus fotos se ve pared al ras, no un pilar saliente."
+    },
+    {
+      "level": "pb",
+      "at": [
+        39.77,
+        46.15
+      ],
+      "note": "Pilar del frente norte del hall: no va. Indicado por el usuario (diciembre de 2026). En sus fotos se ve pared al ras, no un pilar saliente."
+    },
+    {
+      "level": "pb",
+      "at": [
+        44.42,
+        46.15
+      ],
+      "note": "Pilar del frente norte del hall: no va. Indicado por el usuario (diciembre de 2026). En sus fotos se ve pared al ras, no un pilar saliente."
+    },
+    {
+      "level": "pb",
+      "at": [
+        49.07,
+        46.15
+      ],
+      "note": "Pilar del frente norte del hall: no va. Indicado por el usuario (diciembre de 2026). En sus fotos se ve pared al ras, no un pilar saliente."
+    },
+    {
+      "level": "pb",
+      "at": [
+        53.32,
+        46.15
+      ],
+      "note": "Pilar del frente norte del hall: no va. Indicado por el usuario (diciembre de 2026). En sus fotos se ve pared al ras, no un pilar saliente."
+    },
+    {
+      "level": "pb",
+      "at": [
+        58.17,
+        46.15
+      ],
+      "note": "Pilar del frente norte del hall: no va. Indicado por el usuario (diciembre de 2026). En sus fotos se ve pared al ras, no un pilar saliente."
+    },
+    {
+      "level": "pb",
+      "at": [
+        49.01,
+        26.09
+      ],
+      "note": "Pilar del frente de CES: no va. Indicado por el usuario (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        53.31,
+        26.08
+      ],
+      "note": "Pilar del frente de CES: no va. Indicado por el usuario (diciembre de 2026)."
     }
   ],
   "exterior": {
@@ -2285,6 +5062,10 @@
           [
             39.5,
             45
+          ],
+          [
+            59,
+            67
           ]
         ],
         "labelAt": [
@@ -2305,6 +5086,12 @@
         "trees": 11,
         "labelAt": [
           36
+        ],
+        "skip": [
+          [
+            62.5,
+            72.5
+          ]
         ]
       }
     ],
@@ -2392,22 +5179,847 @@
       {
         "side": "west",
         "line": 1.7,
-        "from": 37,
-        "to": 47.6,
         "z0": 0,
         "z1": 3.05,
         "mullion": 1.75,
-        "transom": 0.6
+        "from": 36.6,
+        "to": 39.25,
+        "clear": true
       },
       {
         "side": "west",
         "line": 1.7,
-        "from": 47.8,
+        "z0": 2.2,
+        "z1": 3.05,
+        "mullion": 2.38,
+        "from": 39.25,
+        "to": 44,
+        "clear": true
+      },
+      {
+        "side": "west",
+        "line": 1.7,
+        "z0": 0,
+        "z1": 3.05,
+        "mullion": 1.75,
+        "from": 44,
+        "to": 45.95,
+        "clear": true
+      },
+      {
+        "side": "west",
+        "line": 1.7,
+        "from": 46.4,
         "to": 52.3,
         "z0": 0.9,
         "z1": 2.9,
-        "mullion": 1.5
+        "mullion": 1.5,
+        "clear": true
+      }
+    ],
+    "slabs": [
+      {
+        "side": "south",
+        "line": 7.5,
+        "from": 1.7,
+        "to": 49.3,
+        "out": 1.57,
+        "z0": 3.5,
+        "z1": 3.82,
+        "note": "Losa de la planta alta sobre Lavalle: en el plano la planta alta sobresale 1,6 m de la planta baja."
       }
     ]
-  }
+  },
+  "fronts": [
+    {
+      "level": "pb",
+      "at": [
+        51.05,
+        47.85
+      ],
+      "style": "madera",
+      "note": "Habilitación (fotos 1 y 2)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        54.75,
+        50.45
+      ],
+      "style": "madera",
+      "note": "Patrimonial y Mantenimiento (fotos 3 a 5)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        49.95,
+        32.15
+      ],
+      "style": "caja",
+      "note": "Planificación y Control de Espacios Verdes (fotos 6 y 7)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        41.15,
+        31.75
+      ],
+      "style": "caja",
+      "note": "Ingresos Municipales (foto 10)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        46.65,
+        22.55
+      ],
+      "style": "antepecho",
+      "frost": "transom",
+      "note": "Secretaría de Cultura (foto 8)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        42.25,
+        22.65
+      ],
+      "style": "antepecho",
+      "frost": "transom",
+      "note": "Secretaría de Cultura (foto 8)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        37.45,
+        21.7
+      ],
+      "style": "antepecho",
+      "note": "Secretaría de Innovación Tecnológica (foto 9)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        32.55,
+        23.35
+      ],
+      "style": "antepecho",
+      "note": "Dirección de Despacho (foto 11)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        25.45,
+        21.25
+      ],
+      "style": "madera",
+      "note": "Compras y Contrataciones (foto 12)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        19.7,
+        23
+      ],
+      "style": "antepecho",
+      "counter": true,
+      "note": "Planeamiento y Presupuesto: antepecho con mostrador, bajo la escalera (foto 13)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        9.2,
+        33.5
+      ],
+      "style": "muro",
+      "note": "Sala de Prensa: pared alta con una franja de ventanas (fotos 14 y 16).",
+      "sign": {
+        "text": [
+          "SALA DE",
+          "PRENSA"
+        ],
+        "from": [
+          11.52,
+          32.35
+        ],
+        "to": [
+          11.52,
+          34.6
+        ],
+        "face": "e",
+        "panels": 2,
+        "note": "Dos paños esmerilados con la leyenda (foto 14). Solo el texto."
+      }
+    },
+    {
+      "level": "pb",
+      "at": [
+        3.95,
+        28.85
+      ],
+      "style": "muro",
+      "note": "Dirección de Comunicación (fotos 15 y 16)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        6.45,
+        21.05
+      ],
+      "style": "antepecho",
+      "frost": "all",
+      "note": "Mesa de entrada de Comunicaciones: vidrios esmerilados (foto 18)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        46.2,
+        31.6
+      ],
+      "style": "caja",
+      "note": "Jefa de personal: misma caja blanca, se ve al costado en la foto 10."
+    },
+    {
+      "level": "pb",
+      "at": [
+        50.9,
+        35.4
+      ],
+      "style": "caja",
+      "note": "Cultura (caja): misma caja blanca, se ve al costado en la foto 6."
+    },
+    {
+      "level": "pb",
+      "at": [
+        15.1,
+        23
+      ],
+      "style": "madera",
+      "frost": "transom",
+      "note": "Mesa de entrada de Relaciones Internacionales: esquina vidriada (foto 17)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        18.15,
+        47.85
+      ],
+      "style": "ventanilla",
+      "counter": true,
+      "note": "Mesa de entrada general (foto): paños bajos blancos, dos ventanillas con mostrador y un paño esmerilado con la leyenda en el medio.",
+      "sign": {
+        "text": [
+          "Mesa",
+          "general de",
+          "entrada"
+        ],
+        "even": true,
+        "from": [
+          17.48,
+          45.87
+        ],
+        "to": [
+          18.47,
+          45.87
+        ],
+        "face": "s",
+        "panels": 1,
+        "note": "Paño esmerilado del medio. Solo el texto, sin el isologo."
+      }
+    },
+    {
+      "level": "pb",
+      "at": [
+        26.95,
+        47.75
+      ],
+      "style": "madera",
+      "note": "Dirección de Planeamiento y Presupuesto (fotos 2 y 3)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        30.05,
+        47.85
+      ],
+      "style": "madera",
+      "note": "Dirección de Planeamiento y Presupuesto (fotos 2 y 3)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        33.35,
+        47.75
+      ],
+      "style": "madera",
+      "note": "Gestión Financiera (foto 5)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        37.05,
+        47.85
+      ],
+      "style": "madera",
+      "note": "Gestión Financiera (foto 6)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        41.75,
+        47.85
+      ],
+      "style": "madera",
+      "note": "Enfermería: en la foto 6 se ve solo la puerta y un paño; se supone igual a los vecinos."
+    },
+    {
+      "level": "pb",
+      "at": [
+        45.95,
+        47.65
+      ],
+      "style": "madera",
+      "note": "Enfermería: no sale en las fotos; se supone igual a los vecinos."
+    },
+    {
+      "level": "pb",
+      "at": [
+        43.5,
+        44.3
+      ],
+      "style": "aluminio",
+      "only": [
+        39.6,
+        44,
+        40.2,
+        46.2
+      ],
+      "note": "Entrada de la Enfermería: paño fijo de vidrio con marco blanco (foto).",
+      "sign": {
+        "text": [
+          "ENFERMERÍA"
+        ],
+        "size": 0.04,
+        "from": [
+          39.86,
+          45.24
+        ],
+        "to": [
+          39.86,
+          45.92
+        ],
+        "face": "w",
+        "panels": 1,
+        "note": "Cartel de la puerta. Solo el texto."
+      }
+    },
+    {
+      "level": "pb",
+      "at": [
+        3.5,
+        41.9
+      ],
+      "style": "vidriera",
+      "only": [
+        1.5,
+        36.4,
+        2.4,
+        46
+      ],
+      "note": "Entrada principal: vidriera de piso a techo con marco oscuro y zócalo de granito (fotos del frente sobre 9 de Julio)."
+    }
+  ],
+  "doorStyles": [
+    {
+      "level": "pb",
+      "at": [
+        53.3,
+        33.53
+      ],
+      "style": "blanca",
+      "note": "Puerta de Planificación y Control de Espacios Verdes: blanca (fotos 6 y 7)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        39.9,
+        44.75
+      ],
+      "style": "vidrio",
+      "note": "Entrada de la Enfermería: puerta de vidrio con marco blanco (foto)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        2.04,
+        39.88
+      ],
+      "style": "templado",
+      "note": "Entrada principal: hojas de vidrio templado sin marco (fotos del frente sobre 9 de Julio)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        2.04,
+        41
+      ],
+      "style": "templado",
+      "note": "Entrada principal: hojas de vidrio templado sin marco (fotos del frente sobre 9 de Julio)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        2.04,
+        42.29
+      ],
+      "style": "templado",
+      "note": "Entrada principal: hojas de vidrio templado sin marco (fotos del frente sobre 9 de Julio)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        2.04,
+        43.4
+      ],
+      "style": "templado",
+      "note": "Entrada principal: hojas de vidrio templado sin marco (fotos del frente sobre 9 de Julio)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        1.9,
+        33.25
+      ],
+      "style": "vidrio",
+      "note": "Puerta del cajero: de vidrio (aproximada; el tipo de puerta no está confirmado)."
+    }
+  ],
+  "fill": [
+    {
+      "level": "pb",
+      "at": [
+        48.2,
+        24
+      ],
+      "into": [
+        48.25,
+        21.45
+      ],
+      "note": "Pasillo al SUM: mide 1,2 m y el tramo del medio no llegaba a armarse como local; se suma al resto del pasillo."
+    }
+  ],
+  "solids": [
+    {
+      "level": "pb",
+      "rect": [
+        47.7,
+        42.55,
+        48.75,
+        45.95
+      ],
+      "note": "Enfermería: fondo macizo (azul), una pared ancha que cierra el pasillo del lado de Habilitación. Marcado por el usuario sobre la vista 3D, con foto de la entrada (22 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        6.65,
+        35.75,
+        7.45,
+        36.45
+      ],
+      "note": "Rellena el hueco en diagonal dentro de la pared, junto a la Sala de Prensa."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        47.75,
+        16.15,
+        47.95,
+        17.75
+      ],
+      "note": "Jamba de la puerta del SUM: en el plano son dos líneas; se dibuja maciza."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        48.85,
+        15.45,
+        49.25,
+        17.75
+      ],
+      "note": "Jamba de la puerta del SUM: en el plano son dos líneas; se dibuja maciza."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        16.35,
+        15.5,
+        20.7,
+        16
+      ],
+      "note": "La pared del pasillo sigue derecho desde la Sala de reuniones hasta la pared oeste. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        20.65,
+        17.05,
+        20.85,
+        18.35
+      ],
+      "note": "Se cierra la puerta vieja de la Sala de reuniones: ahora se entra desde el pasillo de atrás. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        15.95,
+        20.05,
+        16.85,
+        20.7
+      ],
+      "note": "Pilar de la pared oeste de Planeamiento (está en el plano): se repone después de sacar la pared del fondo."
+    },
+    {
+      "level": "pa",
+      "rect": [
+        6.6,
+        26.15,
+        6.98,
+        27.2
+      ],
+      "note": "Columna entre los boxes del baño (está en el plano): se repone después de limpiar el interior."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        1.75,
+        7.7,
+        4.9,
+        15.3
+      ],
+      "note": "Macizo, no es un local. Marcado por el usuario sobre el plano (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        1.75,
+        15.2,
+        5,
+        16.65
+      ],
+      "note": "Macizo, no es un local. Marcado por el usuario sobre el plano (28 de diciembre de 2026)."
+    },
+    {
+      "level": "ss",
+      "rect": [
+        1.75,
+        66.15,
+        1.95,
+        67.4
+      ],
+      "note": "Cierra la esquina noroeste, donde el plano deja un hueco al lado del portón (28 de diciembre de 2026)."
+    },
+    {
+      "level": "ss",
+      "rect": [
+        1.75,
+        67.2,
+        4.5,
+        67.4
+      ],
+      "note": "Cierra la esquina noroeste, donde el plano deja un hueco al lado del portón (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        1.75,
+        66.15,
+        1.95,
+        67.4
+      ],
+      "note": "Cierra la esquina noroeste, donde el plano deja un hueco al lado del portón (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        1.75,
+        67.2,
+        4.5,
+        67.4
+      ],
+      "note": "Cierra la esquina noroeste, donde el plano deja un hueco al lado del portón (28 de diciembre de 2026)."
+    }
+  ],
+  "plates": [
+    {
+      "level": "pb",
+      "of": [
+        3.95,
+        28.85
+      ],
+      "at": [
+        11.7,
+        28.8
+      ],
+      "face": [
+        1,
+        0
+      ],
+      "note": "Dirección de Comunicación: el plano no dibuja puerta; el cartel va sobre su frente vidriado al hall."
+    }
+  ],
+  "paint": [
+    {
+      "level": "pb",
+      "rect": [
+        15.85,
+        45.85,
+        62.95,
+        46.45
+      ],
+      "color": "#8d8f98",
+      "note": "Paños de pared grises del frente norte del hall (fotos de Planeamiento, Gestión Financiera, Habilitación y Patrimonial). Pedido por el usuario (diciembre de 2026)."
+    }
+  ],
+  "openings": [
+    {
+      "level": "pa",
+      "rect": [
+        58.35,
+        55.65,
+        60.85,
+        58.7
+      ],
+      "keep": "s",
+      "note": "Hueco de la escalera del sudeste."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        58.35,
+        55.6,
+        60.85,
+        58.65
+      ],
+      "keep": "s",
+      "note": "Hueco de la escalera del sudeste que viene del subsuelo."
+    },
+    {
+      "level": "pa",
+      "rect": [
+        50.9,
+        10.05,
+        53.2,
+        15.25
+      ],
+      "walk": [
+        50.9,
+        10.05,
+        53.2,
+        14.95
+      ],
+      "keep": "n",
+      "note": "Hueco de la escalera del norte."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        4.3,
+        57,
+        15.2,
+        59
+      ],
+      "keep": "o",
+      "note": "Hueco de la bajada al estacionamiento.",
+      "parapet": true
+    },
+    {
+      "level": "pb",
+      "rect": [
+        4.3,
+        59,
+        17,
+        67.1
+      ],
+      "keep": "",
+      "note": "Hueco de la rampa del estacionamiento.",
+      "parapet": true
+    },
+    {
+      "level": "pb",
+      "rect": [
+        2.4,
+        60.3,
+        4.3,
+        66.2
+      ],
+      "keep": "o",
+      "note": "Hueco de la rampa del estacionamiento, junto al portón.",
+      "parapet": true
+    },
+    {
+      "level": "pb",
+      "rect": [
+        50.9,
+        10.05,
+        53.2,
+        12.4
+      ],
+      "under": true,
+      "note": "Pie de la escalera del norte."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        15.7,
+        28.5,
+        20.9,
+        30.1
+      ],
+      "under": true,
+      "note": "Primer tramo de la escalera del hall central."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        59.2,
+        38.7,
+        62,
+        42.2
+      ],
+      "under": true,
+      "note": "Primer tramo de la escalera este del hall."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        5.2,
+        51.65,
+        11.2,
+        53.45
+      ],
+      "under": true,
+      "note": "Escalera de la entrada: es maciza."
+    },
+    {
+      "level": "ss",
+      "rect": [
+        58.35,
+        55.75,
+        60.85,
+        58.65
+      ],
+      "under": true,
+      "note": "Escalera del sudeste."
+    },
+    {
+      "level": "ss",
+      "rect": [
+        4.3,
+        57,
+        15,
+        58.95
+      ],
+      "under": true,
+      "note": "Escalera del estacionamiento: es maciza."
+    },
+    {
+      "level": "ss",
+      "rect": [
+        2.4,
+        59,
+        16.9,
+        67.1
+      ],
+      "under": true,
+      "note": "Rampa del estacionamiento: es maciza en el mapa, se llega hasta el pie."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        17,
+        59,
+        63.1,
+        67.15
+      ],
+      "keep": "",
+      "note": "Sobre el estacionamiento no hay piso de planta baja: es abierto hasta el techo de la planta alta. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        15.2,
+        56.8,
+        53.1,
+        59
+      ],
+      "keep": "",
+      "note": "Sobre el estacionamiento no hay piso de planta baja: es abierto hasta el techo de la planta alta. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        60.95,
+        54.5,
+        63.1,
+        59
+      ],
+      "keep": "",
+      "note": "Sobre el estacionamiento no hay piso de planta baja: es abierto hasta el techo de la planta alta. Marcado por el usuario sobre la vista 3D (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        62.9,
+        15.4,
+        71.75,
+        59
+      ],
+      "keep": "s",
+      "note": "Vacío sobre la salida de autos. Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        63.1,
+        59,
+        71.75,
+        67.15
+      ],
+      "keep": "",
+      "note": "Vacío sobre el estacionamiento, lado este. Salida de autos por Lavalle, con una rampa igual a la de la entrada. Indicado por el usuario (28 de diciembre de 2026); la franja está en el plano DWG."
+    },
+    {
+      "level": "ss",
+      "rect": [
+        62.9,
+        15.2,
+        71.75,
+        30.3
+      ],
+      "under": true,
+      "note": "Rampa de salida: es maciza en el mapa, se llega hasta el pie."
+    }
+  ],
+  "outdoor": [
+    {
+      "level": "pb",
+      "rect": [
+        0,
+        3,
+        1.5,
+        67
+      ],
+      "note": "Vereda de 9 de Julio, caminable: por ahí se llega al cajero, que no se comunica con el interior (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "rect": [
+        0,
+        3,
+        72.3,
+        7.6
+      ],
+      "note": "Vereda de Lavalle, caminable: une la salida de autos con la vereda de 9 de Julio (28 de diciembre de 2026)."
+    }
+  ]
 }

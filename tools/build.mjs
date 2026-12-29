@@ -130,6 +130,18 @@ for (const L of cfg.levels) {
     }
   }
 
+  // conductos y pases de aire: un rectángulo chico de muros con una diagonal adentro (así se dibujan en planta). Son macizos:
+  // trazada tal cual, la diagonal salía como una pared escalonada
+  const straight = new Map(); // tramos rectos, agrupados por su coordenada fija cada 5 cm (buscarlos uno por uno era muy lento)
+  const sKey = (i, v) => i + ':' + Math.round(v * 20);
+  for (const p of polylines) if (role[p.layer] === 'walls' && inside(p) && p.kind !== 'HATCH') for (let k = 1; k < p.pts.length + (p.closed ? 1 : 0); k++) { const a = p.pts[k - 1], b = p.pts[k % p.pts.length]; for (const i of [0, 1]) if (Math.abs(a[i] - b[i]) < 0.01) { const s = sKey(i, a[i]); if (!straight.has(s)) straight.set(s, []); straight.get(s).push([a, b]); } }
+  function ductBox(a, b) {
+    const x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
+    if (x1 - x0 < 0.3 || y1 - y0 < 0.3 || x1 - x0 > 1.6 || y1 - y0 > 1.6) return null;
+    const side = (v, i, lo, hi) => [-0.05, 0, 0.05].some((e) => (straight.get(sKey(i, v + e)) || []).some(([p, q]) => Math.abs(p[i] - v) < 0.04 && Math.min(p[1 - i], q[1 - i]) < lo + 0.08 && Math.max(p[1 - i], q[1 - i]) > hi - 0.08));
+    return side(x0, 0, y0, y1) + side(x1, 0, y0, y1) + side(y0, 1, x0, x1) + side(y1, 1, x0, x1) >= 3 ? [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] : null;
+  }
+  let ducts = 0; const duct = new Uint8Array(N);
   for (const p of polylines) {
     const r = role[p.layer];
     if (liftLayers.has(p.layer) && inside(p) && p.kind !== 'HATCH') for (let k = 1; k < p.pts.length; k++) seg(lift, p.pts[k - 1], p.pts[k]);
@@ -142,6 +154,7 @@ for (const L of cfg.levels) {
         const [a, b] = p.pts, len = Math.hypot(b[0] - a[0], b[1] - a[1]);
         const ang = Math.abs(Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI) % 90;
         if (len > 12 && ang > 5 && ang < 85) { voidLines.push(p.pts); continue; }
+        const box = ductBox(a, b); if (box) { fillPoly(wall, box); fillPoly(duct, box); ducts++; continue; }
       }
       if (p.kind === 'HATCH') {
         // solo rellenos de muro (finos o chicos); los rellenos grandes son pisos o sectores
@@ -176,9 +189,17 @@ for (const L of cfg.levels) {
     }
   }
   // después de los pasos early, así un borde (p. ej. un ventanal) puede reemplazar un muro que se borró
+  const blind = new Uint8Array(wall.length);
   for (const ed of cfg.edges || []) {
     if (ed.level !== L.id) continue;
     seg(ed.glass ? open : wall, srcOf(ed.from), srcOf(ed.to));
+    if (ed.solid) seg(blind, srcOf(ed.from), srcOf(ed.to)); // "solid": paño ciego, un frente vidriado no lo convierte en vidrio
+  }
+  // config "solids": un bloque macizo (pared ancha, relleno) dado por un rectángulo
+  for (const so of cfg.solids || []) {
+    if (so.level !== L.id) continue;
+    const ci = (x) => Math.floor((x - L.offset[0] + ORIGIN[0] - bx0) / R), cj = (y) => Math.floor((y - L.offset[1] + ORIGIN[1] - by0) / R);
+    for (let j = cj(so.rect[1]); j <= cj(so.rect[3]); j++) for (let i = ci(so.rect[0]); i <= ci(so.rect[2]); i++) if (i >= 0 && j >= 0 && i < W && j < H) { wall[j * W + i] = 1; open[j * W + i] = 0; blind[j * W + i] = 1; duct[j * W + i] = 1; }
   }
 
 
@@ -188,7 +209,8 @@ for (const L of cfg.levels) {
     const [ox0, oy0, ox1, oy1] = L.outline; // en coordenadas de la planta de referencia
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
       const x = bx0 + (i + 0.5) * R + L.offset[0], y = by0 + (j + 0.5) * R + L.offset[1];
-      if (x < ox0 || x > ox1 || y < oy0 || y > oy1) outside[j * W + i] = 1;
+      // "also": rectángulos que se suman al recorte (en metros del mapa), cuando el edificio no es un rectángulo
+      if ((x < ox0 || x > ox1 || y < oy0 || y > oy1) && !(L.also || []).some((q) => x - ORIGIN[0] > q[0] && x - ORIGIN[0] < q[2] && y - ORIGIN[1] > q[1] && y - ORIGIN[1] < q[3])) outside[j * W + i] = 1;
     }
   }
   for (let k = 0; k < N; k++) solid[k] = wall[k] | open[k] | outside[k];
@@ -261,8 +283,20 @@ for (const L of cfg.levels) {
     }
     q = nq;
   }
+  // config "fill": un pasillo más angosto que un local (no forma núcleo) se suma al local que indica "into"
+  for (const f of cfg.fill || []) {
+    if (f.level !== L.id) continue;
+    const ck = (p) => Math.floor((p[1] - L.offset[1] + ORIGIN[1] - by0) / R) * W + Math.floor((p[0] - L.offset[0] + ORIGIN[0] - bx0) / R);
+    const k0 = ck(f.at), id = room[ck(f.into)];
+    if (id < 0 || room[k0] >= 0 || solid[k0] || outside[k0]) { console.log('  fill sin efecto en', f.at.join(','), 'local', room[k0], 'destino', id); continue; }
+    const st = [k0]; room[k0] = id; let n = 1;
+    while (st.length) { const k = st.pop(), i = k % W; for (const m of [i > 0 ? k - 1 : -1, i < W - 1 ? k + 1 : -1, k - W, k + W]) if (m >= 0 && m < N && !solid[m] && !outside[m] && room[m] < 0) { room[m] = id; st.push(m); n++; } }
+    console.log('  fill', f.at.join(','), '->', (n * R * R).toFixed(1), 'm²');
+  }
   // exterior = núcleos que tocan el borde del recorte
   const exterior = new Set(cores.filter((c) => c.border).map((c) => c.id));
+  // PROBE_ROOM="pb,x,y;pb,x,y" (metros del mapa): dice en qué quedó cada punto al separar los locales
+  if (process.env.PROBE_ROOM) for (const s of process.env.PROBE_ROOM.split(';')) { const [lv, px, py] = s.split(','); if (lv !== L.id) continue; const k = Math.floor((+py - L.offset[1] + ORIGIN[1] - by0) / R) * W + Math.floor((+px - L.offset[0] + ORIGIN[0] - bx0) / R); console.log('  probe', s, 'local', room[k], 'exterior', exterior.has(room[k]), 'nucleo', core[k], 'dist', d[k], 'solido', solid[k], 'afuera', outside[k]); }
   // celdas libres sin asignar (vanos angostos) -> al vecino más común o quedan como circulación
   // --- vectorización de locales
   const cellsOf = new Map();
@@ -415,7 +449,7 @@ for (const L of cfg.levels) {
     }
     // config "stairs": corrige lo que el dibujo no deja ver (dos tramos con descanso, para qué lado sube)
     const fix = (cfg.stairs || []).find((o) => o.level === L.id && Math.hypot(o.at[0] - cx, o.at[1] - cy) < 1.5);
-    const keep = {}; for (const k of ['flights', 'up', 'name', 'style', 'first', 'path', 'width', 'rail']) if (fix?.[k]) keep[k] = fix[k];
+    const keep = {}; for (const k of ['flights', 'up', 'name', 'style', 'first', 'path', 'width', 'rail', 'steps', 'words', 'foot', 'top', 'land', 'cross']) if (fix?.[k]) keep[k] = fix[k];
     return { axis, rows, cross, ...keep };
   }
   const pois = [
@@ -432,8 +466,11 @@ for (const L of cfg.levels) {
   // vacíos que el plano no marca con una cruz: config "voids" (un punto dentro, en metros del mapa)
   for (const v of cfg.voids || []) if (v.level === L.id) voidPts.push([v.at[0] - L.offset[0] + ORIGIN[0], v.at[1] - L.offset[1] + ORIGIN[1]]);
   const voidRooms = new Set(voidPts.map(([x, y]) => roomAt(x, y)));
+  const walledVoids = new Set((cfg.voids || []).filter((v) => v.level === L.id && v.walls).map((v) => roomAt(v.at[0] - L.offset[0] + ORIGIN[0], v.at[1] - L.offset[1] + ORIGIN[1]))); // "walls": lo que lo rodea son paredes enteras, no la baranda de una galería
   const rooms = [];
   let n = 0;
+  const holesPl = (cfg.openings || []).filter((o) => o.level === L.id && !o.under).map((o) => o.rect);
+  const inHole = (k) => { if (!holesPl.length) return false; const [x, y] = toWorld([(k % W) + 0.5, ((k / W) | 0) + 0.5]); return holesPl.some((r) => x > r[0] && x < r[2] && y > r[1] && y < r[3]); };
   const catOf = new Map(); // id de región -> { category, area }, para los frentes vidriados
   for (const [rid, cells] of cellsOf) {
     const a = cells.length * R * R;
@@ -445,7 +482,9 @@ for (const L of cfg.levels) {
     const holes = loops.filter((l) => area2(l) < 0 && Math.abs(area2(l)) * R * R > 0.6);
     // ancla: celda más alejada de los bordes (para etiqueta y ruteo)
     let best = cells[0], bd = -1;
-    for (const k of cells) if (d[k] > bd) { bd = d[k]; best = k; }
+    // no cae sobre el hueco de una rampa o escalera, salvo que el local sea todo hueco
+    for (const k of cells) if (d[k] > bd && !inHole(k)) { bd = d[k]; best = k; }
+    if (bd < 0) for (const k of cells) if (d[k] > bd) { bd = d[k]; best = k; }
     const anchor = toWorld([(best % W) + 0.5, ((best / W) | 0) + 0.5]);
     let stairs = 0, wcs = 0;
     for (const k of cells) { stairs += stair[k]; wcs += wc[k]; }
@@ -471,7 +510,7 @@ for (const L of cfg.levels) {
     const fallback = { stairs: 'Escalera', restroom: 'Baños', circulation: 'Circulación', office: 'Local', parking: 'Cochera', void: 'Vacío doble altura' }[category];
     rooms.push({
       id, name: nm[0] || `${fallback} ${L.short}-${n}`, alt: nm.slice(1), named: nm.length > 0, category, zone,
-      area: Math.round(a), anchor,
+      area: Math.round(a), anchor, walls: walledVoids.has(rid) || undefined,
       outer: outer[0].map(toWorld),
       holes: holes.map((h) => h.map(toWorld)),
     });
@@ -505,7 +544,7 @@ for (const L of cfg.levels) {
   }
   const nd = dist(near);
   const wallKeep = new Uint8Array(N), openKeep = new Uint8Array(N);
-  for (let k = 0; k < N; k++) { if (nd[k] <= 6 && !outside[k]) { wallKeep[k] = wall[k]; openKeep[k] = open[k] && !wall[k]; } }
+  for (let k = 0; k < N; k++) { if ((nd[k] <= 6 || (duct[k] && nd[k] <= 35)) && !outside[k]) { wallKeep[k] = wall[k]; openKeep[k] = open[k] && !wall[k]; } }
 
   // --- puertas: bisagra = centro del arco; la hoja abierta es el radio cuyo extremo no apoya en muro
   const DOOR_WIDEN = cfg.doorWiden ?? 0.12;
@@ -518,6 +557,15 @@ for (const L of cfg.levels) {
     return [(A * (b[1] - c[1]) + Bq * (c[1] - a[1]) + C * (a[1] - b[1])) / dd, (A * (c[0] - b[0]) + Bq * (a[0] - c[0]) + C * (b[0] - a[0])) / dd];
   }
   const doors = [], hinges = [];
+  // puerta doble: dos arcos de igual radio que se tocan en la punta, con las bisagras a dos radios de distancia; cerradas, cada hoja apunta a la otra
+  const arcs = swings.map((p) => { const a = p[0], z = p[p.length - 1], C = circ(a, p[p.length >> 1], z); return C && { C, tips: [a, z], r: Math.hypot(a[0] - C[0], a[1] - C[1]) }; }).filter(Boolean);
+  const mateTip = (C, r) => {
+    for (const o of arcs) {
+      if (Math.abs(o.r - r) > 0.08 || Math.abs(Math.hypot(o.C[0] - C[0], o.C[1] - C[1]) - 2 * r) > 0.15) continue;
+      const m = [(C[0] + o.C[0]) / 2, (C[1] + o.C[1]) / 2]; if (o.tips.some((q) => Math.hypot(q[0] - m[0], q[1] - m[1]) < 0.15)) return m;
+    }
+    return null;
+  };
   for (const pts of swings) {
     const a = pts[0], c = pts[pts.length - 1], C = circ(a, pts[pts.length >> 1], c);
     if (!C) continue;
@@ -529,7 +577,9 @@ for (const L of cfg.levels) {
     hinges.push(C);
     const r = Math.hypot(a[0] - C[0], a[1] - C[1]);
     const hits = (E) => { let n = 0; for (let f = 1.05; f <= 1.4; f += 0.05) { const k = cellAt(C[0] + (E[0] - C[0]) * f, C[1] + (E[1] - C[1]) * f); if (k >= 0 && wall[k]) n++; } return n; };
-    const [openE, closedE] = hits(a) <= hits(c) ? [a, c] : [c, a];
+    let [openE, closedE] = hits(a) <= hits(c) ? [a, c] : [c, a];
+    const mt = mateTip(C, r), dm = (E) => Math.hypot(E[0] - mt[0], E[1] - mt[1]), mate = !!mt && Math.min(dm(a), dm(c)) < 0.15;
+    if (mate) [openE, closedE] = dm(a) < dm(c) ? [c, a] : [a, c];
     // sin vidrio en el vano: se borra la carpintería a lo largo de la hoja cerrada
     const ux = (closedE[0] - C[0]) / r, uy = (closedE[1] - C[1]) / r;
     for (let t = -0.05; t <= r + 0.05; t += R / 2) for (let s = -0.2; s <= 0.2; s += R / 2) {
@@ -553,8 +603,10 @@ for (const L of cfg.levels) {
     }
     const [hx, hy] = toW(C);
     doors.push([hx, hy, r2(r), Math.round(Math.atan2(openE[1] - C[1], openE[0] - C[0]) * 1000) / 1000, Math.round(Math.atan2(closedE[1] - C[1], closedE[0] - C[0]) * 1000) / 1000]);
+    if (mate) doors.at(-1).mate = true;
   }
   // pasos que el plano tapa con una línea suelta (borde de losa, proyección): config "passages", en metros del mapa
+  const doorCut = new Uint8Array(N); // celdas de una puerta de config: un frente vidriado "extra" no las vuelve a tapar
   for (const ps of cfg.passages || []) {
     if (ps.level !== L.id) continue;
     const a = [ps.from[0] - L.offset[0] + ORIGIN[0], ps.from[1] - L.offset[1] + ORIGIN[1]];
@@ -563,12 +615,14 @@ for (const L of cfg.levels) {
     const ext = ps.leaf ? DOOR_WIDEN / 2 : 0; // puertas de config: también un poco más anchas
     for (let t = -ext; t <= len + ext; t += R / 2) for (let s = -hw; s <= hw; s += R / 2) {
       const k = cellAt(a[0] + ux * t - uy * s, a[1] + uy * t + ux * s);
-      if (k >= 0) { wall[k] = 0; wallKeep[k] = 0; if (!ps.early) { open[k] = 0; openKeep[k] = 0; } } // también abre un vidrio (puerta en un frente vidriado); un paso early respeta el ventanal que se dibujó encima
+      if (k >= 0) { wall[k] = 0; wallKeep[k] = 0; if (!ps.early) { open[k] = 0; openKeep[k] = 0; } if (ps.leaf) doorCut[k] = 1; } // también abre un vidrio (puerta en un frente vidriado); un paso early respeta el ventanal que se dibujó encima
     }
-    // "leaf": true dibuja la hoja de la puerta, abierta hacia el lado de "to"
+    // "leaf": true dibuja la hoja de la puerta. Si el paso cruza el muro (más ancho que largo) abre hacia "to";
+    // si corre a lo largo del muro (from → to es el vano), la hoja se acomoda más abajo, cuando ya están los frentes
     if (ps.leaf) {
       const w = ps.width || 0.6, mx = (ps.from[0] + ps.to[0]) / 2, my = (ps.from[1] + ps.to[1]) / 2, wx = -uy, wy = ux;
-      doors.push([r2(mx - wx * w / 2), r2(my - wy * w / 2), r2(w), Math.round(Math.atan2(uy, ux) * 1000) / 1000, Math.round(Math.atan2(wy, wx) * 1000) / 1000]);
+      if (w > len && len < 0.8) doors.push([r2(mx - wx * w / 2), r2(my - wy * w / 2), r2(w), Math.round(Math.atan2(uy, ux) * 1000) / 1000, Math.round(Math.atan2(wy, wx) * 1000) / 1000]);
+      else { const D = [r2(ps.from[0]), r2(ps.from[1]), r2(len), 0, Math.round(Math.atan2(uy, ux) * 1000) / 1000]; D.auto = true; doors.push(D); }
     }
   }
   // config "glazeFronts": los tabiques finos entre una oficina y un pasillo o hall pasan a ser frente vidriado (antepecho + vidrio)
@@ -579,7 +633,7 @@ for (const L of cfg.levels) {
     const side = (k, di, dj) => { let i = k % W, j = (k / W) | 0, t = 0; while (t < 6) { i += di; j += dj; if (i < 0 || j < 0 || i >= W || j >= H) return [-1, t]; const q = j * W + i; if (!wallKeep[q]) return [outside[q] ? -1 : room[q], t]; t++; } return [-1, t]; };
     let changed = 0; const mark = [];
     for (let k = 0; k < N; k++) {
-      if (!wallKeep[k]) continue;
+      if (!wallKeep[k] || blind[k]) continue;
       for (const [di, dj] of [[1, 0], [0, 1]]) {
         const [a, ta] = side(k, -di, -dj), [b, tb] = side(k, di, dj);
         if (a < 0 || b < 0 || a === b || ta + tb + 1 > (gf.maxCells || 3)) continue;
@@ -595,13 +649,30 @@ for (const L of cfg.levels) {
       const i0 = Math.floor((x0 - bx0) / R), i1 = Math.floor((x1 - bx0) / R), j0 = Math.floor((y0 - by0) / R), j1 = Math.floor((y1 - by0) / R);
       const horiz = i1 - i0 >= j1 - j0, mid = horiz ? Math.round((j0 + j1) / 2) : Math.round((i0 + i1) / 2);
       for (let u = horiz ? i0 : j0; u <= (horiz ? i1 : j1); u++) {
-        let any = false;
+        let any = false, door = false;
+        for (let v = horiz ? j0 : i0; v <= (horiz ? j1 : i1); v++) { const k = horiz ? v * W + u : u * W + v; if (k >= 0 && k < N && doorCut[k]) door = true; }
         for (let v = horiz ? j0 : i0; v <= (horiz ? j1 : i1); v++) { const k = horiz ? v * W + u : u * W + v; if (k >= 0 && k < N && (wallKeep[k] || openKeep[k])) { any = true; wallKeep[k] = 0; openKeep[k] = 0; changed++; } }
-        if (any) for (const v of [mid - 1, mid]) { const k = horiz ? v * W + u : u * W + v; if (k >= 0 && k < N) openKeep[k] = 1; }
+        if (any && !door) for (const v of [mid - 1, mid]) { const k = horiz ? v * W + u : u * W + v; if (k >= 0 && k < N) openKeep[k] = 1; }
+      }
+      // "joins": los tabiques (o vidrios) que llegan a la franja se estiran hasta la línea del frente, así no queda un hueco en el encuentro
+      if (e.joins) for (let u = horiz ? i0 : j0; u <= (horiz ? i1 : j1); u++) for (const [v0, dir] of [[(horiz ? j0 : i0) - 1, 1], [(horiz ? j1 : i1) + 1, -1]]) {
+        const at = (v) => horiz ? v * W + u : u * W + v;
+        if (!wallKeep[at(v0)] && !openKeep[at(v0)]) continue;
+        let back = 0; while (back < 3 && wallKeep[at(v0 - dir * back)]) back++;
+        const pane = openKeep[at(v0 - dir * back)] === 1; // remate corto de un paño de vidrio: sigue siendo vidrio
+        for (let v = v0 - dir * (pane ? back : 0); v !== (dir > 0 ? mid - 1 : mid); v += dir) { const k = at(v); if (doorCut[k]) continue; wallKeep[k] = pane ? 0 : 1; openKeep[k] = pane ? 1 : 0; wall[k] = 1; changed++; }
       }
     }
     console.log(`  ${L.id}: frentes vidriados ${changed} celdas`);
   }
+  // muros que ya no se dibujan (los reemplazó un frente vidriado) tampoco frenan al caminar ni al calcular recorridos; el vidrio que quedó, sí
+  const freed = new Map();
+  for (let k = 0; k < N; k++) {
+    if (outside[k] || nd[k] > 6) continue;
+    if (openKeep[k]) wall[k] = 1;
+    else if (wall[k] && !wallKeep[k]) { wall[k] = 0; const [wx, wy] = [bx0 + (k % W) * R + L.offset[0] - ORIGIN[0], by0 + ((k / W) | 0) * R + L.offset[1] - ORIGIN[1]], z = Math.round(wx / 5) * 5 + ',' + Math.round(wy / 5) * 5; freed.set(z, (freed.get(z) || 0) + 1); }
+  }
+  if (freed.size) console.log('  muros invisibles sacados (celdas por zona):', [...freed].map(([z, n]) => z + ' ' + n).join(' | '));
   const columns = [];
   for (const [a, b, w, h] of colRects) {
     const k = cellAt(a + w / 2, b + h / 2);
@@ -612,10 +683,69 @@ for (const L of cfg.levels) {
     columns.push([x, y, r2(w), r2(h)]);
   }
 
+  // vanos: para cada puerta, el hueco real entre jambas [x, y, ancho, fondo, 1 si está en un frente vidriado], para dibujarle marco y dintel
+  const frames = [];
+  {
+    const sol = new Uint8Array(N); for (let k = 0; k < N; k++) sol[k] = wallKeep[k] || openKeep[k] ? 1 : 0;
+    const toP = (x, y) => [x - L.offset[0] + ORIGIN[0], y - L.offset[1] + ORIGIN[1]];
+    for (const [x, y, w, h] of columns) { const [px, py] = toP(x, y); for (let yy = py + R / 2; yy < py + h; yy += R / 2) for (let xx = px + R / 2; xx < px + w; xx += R / 2) { const k = cellAt(xx, yy); if (k >= 0) sol[k] = 1; } }
+    const seen = new Set();
+    const halls = new Set((cfg.annotations || []).filter((a) => a.level === L.id && a.category === 'circulation').map((a) => room[cellAt(...toP(a.at[0], a.at[1]))])); // pasillos según las anotaciones: las puertas no abren hacia ahí
+    // en una función aparte y con contadores enteros: como bucle suelto en el nivel superior, Node 26 lo optimizaba mal y no terminaba nunca
+    const steps = (a, z, st) => { const n = Math.max(0, Math.floor((z - a) / st + 1e-6)); return Array.from({ length: n + 1 }, (_, i) => a + i * st); };
+    const openingOf = (D) => {
+      const q = Math.round(D[4] / (Math.PI / 2)); if (Math.abs(D[4] - q * Math.PI / 2) > 0.2) return;
+      const ux = Math.round(Math.cos(q * Math.PI / 2)), uy = Math.round(Math.sin(q * Math.PI / 2)), r = D[2], [hx, hy] = toP(D[0], D[1]);
+      const at = (t, s) => cellAt(hx + ux * t - uy * s, hy + uy * t + ux * s);
+      const hit = (t) => { for (const s of [-0.14, -0.05, 0, 0.05, 0.14]) { const k = at(t, s); if (k >= 0 && sol[k]) return true; } return false; };
+      let t0 = null, t1 = null;
+      for (const v of steps(0, r / 2 + 0.45, R / 4)) if (hit(r / 2 - v)) { t0 = r / 2 - v; break; }
+      for (const t of D.mate ? steps(r * 1.5, 2 * r + 0.4, R / 4) : steps(r / 2, r + 1.1, R / 4)) if (hit(t)) { t1 = t; break; }
+      // si el plano no dibuja una de las jambas, vale el largo de la hoja (o de las dos, en una puerta doble)
+      if (D.mate) { t0 ??= -0.03; t1 ??= 2 * r + 0.03; } else if (t0 !== null || t1 !== null) { t0 ??= -0.05; t1 ??= r + 0.06; }
+      if (t0 === null || t1 === null || t1 - t0 < 0.5 || t1 - t0 > (D.mate ? 3.2 : 2.3)) return;
+      // espesor: el del lado más fino (del otro puede haber un muro perpendicular o una columna)
+      const thick = (t) => { let a = null, z = null; for (const s of steps(-0.4, 0.4, R / 4)) { const k = at(t, s); if (k >= 0 && sol[k]) { if (a === null) a = s; z = s; } else if (a !== null && s > 0.14) break; else if (a !== null && z < -0.14) { a = z = null; } } return a === null ? [-0.05, 0.05] : [a, z]; };
+      const A = thick(t0 - R / 2), Z = thick(t1 + R / 2); let s = A[1] - A[0] <= Z[1] - Z[0] ? A : Z;
+      if (Math.abs(s[0] + s[1]) / 2 > 0.22) s = [-0.05, 0.05]; // un muro corrido de la línea de la hoja no es su jamba
+      if (s[1] - s[0] > 0.32) s = [-0.08, 0.08];
+      if (s[1] - s[0] < 0.1) { const m = (s[0] + s[1]) / 2; s = [m - 0.05, m + 0.05]; }
+      const isG = (t) => { for (const v of [-0.14, -0.05, 0, 0.05, 0.14]) { const k = at(t, v); if (k >= 0 && openKeep[k]) return true; } return false; };
+      const glassy = isG(t0 - R / 2) || isG(t1 + R / 2) || isG(t0 - 0.35) || isG(t1 + 0.35);
+      const pt = (t, v) => [hx + ux * t - uy * v, hy + uy * t + ux * v];
+      if (D.auto) {
+        // hoja: bisagra en una jamba, abierta hacia adentro del local más chico y donde no choque con un muro
+        const mid = (t0 + t1) / 2, sm = (s[0] + s[1]) / 2, len = Math.min(0.95, t1 - t0 - 0.1);
+        const areaAt = (sg) => { for (const v of steps(0.35, 1.05, 0.1)) { const k = at(mid, sm + sg * v); if (k >= 0 && room[k] >= 0) { const o = catOf.get(room[k]); return !o ? 1e6 : o.category === 'circulation' || halls.has(room[k]) ? 1e5 + o.area : o.area; } } return 1e6; };
+        let best = null;
+        for (const sg of [1, -1]) for (const end of [0, 1]) {
+          const th = end ? t1 - 0.05 : t0 + 0.05; let bad = 0;
+          for (const v of steps(0.25, len, R / 2)) { const k = at(th, sm + sg * v); if (k < 0 || sol[k]) bad++; }
+          const sc = areaAt(sg) + bad * 1e3 + end * 0.01; if (!best || sc < best.sc) best = { sc, sg, end, th };
+        }
+        const [px, py] = pt(best.th, sm), [wx, wy] = toW([px, py]), cx = best.end ? -ux : ux, cy = best.end ? -uy : uy, ang = (a, o) => Math.round(Math.atan2(o, a) * 1000) / 1000;
+        D[0] = wx; D[1] = wy; D[2] = r2(len); D[3] = ang(-uy * best.sg, ux * best.sg); D[4] = ang(cx, cy);
+      }
+      const p = pt(t0, s[0]), z = pt(t1, s[1]), [x0, y0] = toW([Math.min(p[0], z[0]), Math.min(p[1], z[1])]), [x1, y1] = toW([Math.max(p[0], z[0]), Math.max(p[1], z[1])]);
+      const key = Math.round((x0 + x1) * 4) + ',' + Math.round((y0 + y1) * 4); if (seen.has(key) || frames.some((f) => Math.hypot(f[0] - x0, f[1] - y0, f[2] - (x1 - x0), f[3] - (y1 - y0)) < 0.25)) return; seen.add(key);
+      frames.push([x0, y0, r2(x1 - x0), r2(y1 - y0), glassy ? 1 : 0, uy ? 1 : 0]);
+    };
+    doors.forEach(openingOf);
+    for (const D of doors) if (D.auto) { if (!D[3] && !frames.some((f) => D[0] > f[0] - 0.4 && D[0] < f[0] + f[2] + 0.4 && D[1] > f[1] - 0.4 && D[1] < f[1] + f[3] + 0.4)) { D[3] = Math.round((D[4] + Math.PI / 2) * 1000) / 1000; console.log('  puerta sin vano', D.join(',')); } delete D.auto; }
+    console.log(`  ${L.id}: ${doors.length} puertas, ${frames.length} vanos con marco`);
+  }
+
   // huella del edificio = locales + muros
   const foot = new Uint8Array(N);
   for (let k = 0; k < N; k++) foot[k] = near[k] || wallKeep[k] || openKeep[k];
   const footCells = []; for (let k = 0; k < N; k++) if (foot[k]) footCells.push(k);
+  // losa que ningún local ni vacío cubre: el pie de los muros y los recovecos encerrados entre ellos
+  const slab = new Uint8Array(N);
+  {
+    const off = new Uint8Array(N); for (let k = 0; k < N; k++) { off[k] = !foot[k]; slab[k] = foot[k] && !(room[k] >= 0 && catOf.has(room[k]) && !wallKeep[k] && !openKeep[k]) ? 1 : 0; }
+    for (const c of components(off).comps) if (!c.border && c.cells.length * R * R < 40) for (const k of c.cells) if (!exterior.has(room[k]) && !outside[k]) slab[k] = 1;
+    for (const o of cfg.openings || []) if (o.level === L.id && !o.under) for (let k = 0; k < N; k++) if (slab[k]) { const [x, y] = toWorld([(k % W) + 0.5, ((k / W) | 0) + 0.5]); if (x > o.rect[0] && x < o.rect[2] && y > o.rect[1] && y < o.rect[3]) slab[k] = 0; }
+  }
   const footLoops = contours((k) => foot[k] === 1, footCells).map((l) => simplify(l, 1.5)).filter((l) => l.length >= 3 && area2(l) * R * R > 20);
 
   // --- caminable para ruteo (grilla 0.2 m, RLE por fila)
@@ -642,19 +772,37 @@ for (const L of cfg.levels) {
   }
   const [ox, oy] = toWorld([0, 0]);
 
+  // lugares para autos (rol "bays"): sus líneas, sin repetir. Se saltea un lugar que pisa una rampa y un contorno grande, que no es un lugar
+  const ramps = (cfg.landmarks || []).filter((m) => m.level === L.id && m.kind === 'ramp').map((m) => { const w = (m.width || 5) / 2, dx = m.to[0] - m.from[0], dy = m.to[1] - m.from[1], h = Math.abs(dx) > Math.abs(dy); return [Math.min(m.from[0], m.to[0]) - (h ? 0 : w), Math.min(m.from[1], m.to[1]) - (h ? w : 0), Math.max(m.from[0], m.to[0]) + (h ? 0 : w), Math.max(m.from[1], m.to[1]) + (h ? w : 0)]; });
+  const bays = new Map(); let onRamp = 0;
+  for (const p of polylines) {
+    if (role[p.layer] !== 'bays' || !inside(p)) continue;
+    const q = p.pts.map(([x, y]) => [r2(x + L.offset[0] - ORIGIN[0]), r2(y + L.offset[1] - ORIGIN[1])]); if (p.closed) q.push(q[0]);
+    if (q.length > 3) {
+      if (Math.abs(area2(q)) > 20) continue; // el lugar más grande no llega a 15 m²
+      const xs = q.map((a) => a[0]), ys = q.map((a) => a[1]);
+      if (ramps.some((r) => Math.max(...xs) > r[0] + 0.05 && Math.min(...xs) < r[2] - 0.05 && Math.max(...ys) > r[1] + 0.05 && Math.min(...ys) < r[3] - 0.05)) { onRamp++; continue; }
+    }
+    for (let i = 1; i < q.length; i++) { const s = [q[i - 1], q[i]].sort((a, b) => a[0] - b[0] || a[1] - b[1]).flat(); if (Math.hypot(s[2] - s[0], s[3] - s[1]) > 0.1) bays.set(s.map((v) => Math.round(v * 10)).join(), s); }
+  }
+  if (onRamp) console.log(`  ${L.id}: ${onRamp} lugares para autos sin dibujar, pisan una rampa`);
+
   out.levels.push({
     id: L.id, name: L.name, short: L.short, ordinal: L.ordinal, elevation: L.elevation, height: L.height,
     footprint: footLoops.map((l) => l.map(toWorld)),
     walls: rects(wallKeep),
     glass: rects(openKeep),
+    slab: rects(slab), // losa donde no hay local ni vacío (debajo de los muros y en recovecos): cierra el cielorraso de la planta de abajo
     doors,
+    frames,
     columns,
     rooms,
+    bays: bays.size ? [...bays.values()] : undefined,
     zones: zones.map((z) => ({ text: z.text, pos: toWorld([(z.x - bx0) / R, (z.y - by0) / R]) })),
     pois,
     grid: { origin: [ox, oy], cell: R * G, w: GW, h: GH, enc: 'vxn', rle },
   });
-  console.log(`${L.id}: ${W}x${H} celdas, ${rooms.length} locales (${rooms.filter((r) => r.named).length} con nombre), muros ${out.levels.at(-1).walls.length} rect, vidrio ${out.levels.at(-1).glass.length}, puertas ${doors.length}, columnas ${columns.length}`);
+  console.log(`${L.id}: ${W}x${H} celdas, ${rooms.length} locales (${rooms.filter((r) => r.named).length} con nombre), muros ${out.levels.at(-1).walls.length} rect, vidrio ${out.levels.at(-1).glass.length}, puertas ${doors.length}, columnas ${columns.length}, conductos ${ducts}`);
 
   // debug PNG
   if (process.env.DEBUG) {
@@ -694,6 +842,33 @@ for (const c of cfg.connectors || []) {
 out.annotations = cfg.annotations || [];
 out.sills = (cfg.edges || []).filter((e) => e.glass && e.sill).map((e) => ({ level: e.level, from: e.from, to: e.to, h: e.sill })); // antepecho de un ventanal, si no es el de 0,9 m
 out.preferred = cfg.preferred || []; // recorridos habituales: el ruteo los prefiere (no bloquea nada)
+out.doorStyles = cfg.doorStyles || []; // puertas que no son de madera: "blanca" o "vidrio" (un punto en la bisagra)
+out.paint = cfg.paint || []; // paredes pintadas de otro color: un rectángulo y el color, hasta la altura del frente
+// config "openings": hueco del piso donde pasa una escalera o una rampa. "keep" es la orilla por donde se sale caminando (n, s, e, o): ahí no va baranda. "under": no hay hueco, es el pie de una escalera que ocupa el piso y no se atraviesa
+out.openings = cfg.openings || [];
+for (const o of out.openings) {
+  const g = out.levels.find((l) => l.id === o.level).grid, [x0, y0, x1, y1] = o.walk || o.rect;
+  g.rle = g.rle.map((row, j) => {
+    const y = g.origin[1] + (j + 0.5) * g.cell; if (y < y0 || y > y1) return row;
+    const cells = row.split('.').flatMap((run) => { const [v, n] = run.split('x').map(Number); return Array(n).fill(v); }).map((v, i) => { const x = g.origin[0] + (i + 0.5) * g.cell; return v === 1 && x > x0 && x < x1 ? 3 : v; });
+    const runs = []; for (const v of cells) runs.length && runs[runs.length - 1][0] === v ? runs[runs.length - 1][1]++ : runs.push([v, 1]);
+    return runs.map((r) => r.join('x')).join('.');
+  });
+}
+// config "outdoor": vereda por la que se puede caminar (un rectángulo), para llegar a los locales que sólo dan a la calle
+for (const o of cfg.outdoor || []) {
+  const lv = out.levels.find((l) => l.id === o.level), g = lv.grid, [x0, y0, x1, y1] = o.rect;
+  // la pared del borde del edificio puede caer en una celda de afuera: ahí sigue siendo pared
+  const wallAt = (x, y) => lv.walls.some((w) => Math.min(w[0] + w[2], x + g.cell / 2) - Math.max(w[0], x - g.cell / 2) > 0.02 && Math.min(w[1] + w[3], y + g.cell / 2) - Math.max(w[1], y - g.cell / 2) > 0.02);
+  g.rle = g.rle.map((row, j) => {
+    const y = g.origin[1] + (j + 0.5) * g.cell; if (y < y0 || y > y1) return row;
+    const cells = row.split('.').flatMap((run) => { const [v, n] = run.split('x').map(Number); return Array(n).fill(v); }).map((v, i) => { const x = g.origin[0] + (i + 0.5) * g.cell; return v === 0 && x > x0 && x < x1 ? (wallAt(x, y) ? 2 : 1) : v; });
+    const runs = []; for (const v of cells) runs.length && runs[runs.length - 1][0] === v ? runs[runs.length - 1][1]++ : runs.push([v, 1]);
+    return runs.map((r) => r.join('x')).join('.');
+  });
+}
+out.plates = cfg.plates || []; // carteles de oficinas sin puerta en el plano
+out.fronts = cfg.fronts || []; // cómo se ve el frente de cada oficina (estilo por local, un punto adentro)
 out.landmarks = cfg.landmarks || []; // puntos con nombre que no son un local: recepción, control de acceso
 out.entrances = cfg.entrances || [];
 // ubicación real: un punto del plano con su latitud/longitud y el giro del plano respecto del este (para el GPS)

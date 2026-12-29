@@ -168,6 +168,94 @@ Lo de altura (marquesina, árboles, parasoles) aparece al caminar; en el mapa qu
 
 **Vista «Pisos».** Las plantas se muestran separadas (GAP 34 m) y con la cámara más baja, para que no se encimen; cada una lleva un cartel con su nombre (tocarlo abre esa planta) y no se dibujan las veredas ni las calles, que taparían el subsuelo.
 
+**Celular vertical.** El encuadre usa todo el ancho de la pantalla y ubica el edificio debajo de las botoneras; los carteles cuyo punto está a la vista se corren para no cortarse en el borde.
+
+**Compartir.** En celular abre la hoja de compartir del sistema (`navigator.share`); si no hay, copia el enlace; y si tampoco se puede copiar (permiso negado), deja el enlace a la vista y seleccionado en la ficha.
+
+**Búsqueda por área.** Si lo buscado nombra una sola dependencia («rentas», «catastro»; `zoneMatch`), los resultados abren con una tarjeta del área (cuántos lugares y en qué planta), sus locales se pintan de celeste en el mapa (`hiZone`, `mats.zone`) y sus carteles tienen prioridad. A igual puntaje van primero los lugares de atención al público (`pubRank`).
+
+**Encuadre del recorrido.** Un recorrido dentro de una sola planta se encuadra sobre el recorrido (con 7 m de aire y un mínimo de 26 m), no sobre toda la planta. Con el panel abierto en pantallas anchas, los carteles no quedan debajo del panel.
+
+**Al salir de la navegación guiada.** «Terminar» vuelve a mostrar la planta entera y la «X» vuelve al recorrido completo (antes la cámara quedaba cerca, sobre el muñeco). Al caminar no se muestran los carteles a menos de 1,7 m del muñeco, para no taparlo.
+
+**Árboles de la vereda.** Se ven también en las vistas 3D y Plano, al 55 % del tamaño (`TREE_K`) para no tapar el edificio; al caminar van a tamaño real y en «Pisos» se ocultan junto con veredas y calles.
+
+**Marquesina y banderas.** La marquesina de la entrada (con su cartel) y las banderas se ven también en las vistas 3D y Plano, para ubicar la puerta de un vistazo (`L.both`); en «Pisos» y en la navegación vista desde arriba se ocultan.
+
+**Cámara en la vereda.** La grilla transitable termina en la fachada, así que afuera la cámara no tenía dónde retroceder y quedaba pegada al muñeco, dentro de la marquesina. Ahora las veredas y calles de `exterior.streets` cuentan como aire libre para la cámara cuando el muñeco está afuera (`L.open`), y debajo de la marquesina la cámara no sube más que su losa.
+
+**Cámara en lugares chicos.** Cuando no hay lugar para retroceder (un local chico, el cajero, junto a la puerta), la cámara sube y además inclina la mirada hacia abajo en proporción (`tight`), así el muñeco sigue en cuadro visto desde arriba.
+
+**Campo de visión al caminar.** `walkFov()` abre el campo de visión en pantallas angostas (celular vertical: de 60° a hasta 78°, para ver puertas y pasillos a los costados) y suma hasta 14° en lugares chicos. En la navegación guiada en vista de persona, `resize()` corre el encuadre hacia arriba según lo que tapan la tarjeta de abajo y el cartel de arriba, así el muñeco no queda debajo de la tarjeta.
+
+**Menú plegado (escritorio).** Con el panel plegado queda solo el buscador arriba a la izquierda, así que no hay columna que esquivar: `resize()` no corre el centro de la vista y la barra de vistas y los avisos (`#views`, `#hud`) van al centro de la pantalla (`body:has(#panel.min)`). Al desplegarlo vuelven a centrarse en la zona libre.
+
+**Teclado y lector de pantalla.** Los carteles del mapa no entran en el orden de Tab (`tabIndex = -1`): lo mismo está en el buscador y el directorio, y así se llega al buscador en tres Tab en vez de pasar por decenas de carteles. Desde el buscador, ↓ y ↑ recorren los resultados y Enter abre. Al abrir una ficha o un recorrido con el teclado, el foco pasa a «Volver» en vez de perderse. El lienzo 3D se anuncia como imagen con una descripción.
+
+**Encuadre en celular con el menú abierto.** En vertical, `frameView` prueba dos zonas libres (debajo de las botoneras a todo el ancho, y la de arriba a la izquierda de los pisos) y se queda con la que deja el mapa más cerca; así, con el menú abierto, el mapa queda centrado entre la barra de vistas y el panel en vez de pegado abajo.
+
+**Detalles de encuadre.** La inclinación de la cámara al caminar empieza de a poco desde los 3 m de lugar atrás (antes 1,8 m), así el muñeco entra entero también con la cámara a media distancia. Un nombre de calle que quedaría cortado contra el borde no se dibuja. En escritorio, con el menú plegado, el aviso de cómo caminar va centrado debajo del buscador.
+
+**Frentes de oficina según las fotos (`fronts`).** El frente común es antepecho blanco y vidrio hasta arriba. Cuando una oficina se ve distinto, se la declara en `fronts` del config con un punto adentro del local y un estilo: `{ "level": "pb", "at": [x, y], "style": "madera" }`. Los estilos están en `FRONTS` del visor: `madera` (marco oscuro, paños bajos de madera y banderola), `antepecho` (antepecho blanco de material y ventanas de marco oscuro), `caja` (caja blanca suelta en el hall, ventanas blancas y faja ciega arriba) y `muro` (pared alta con una franja de ventanas). Opcionales: `frost` (`"transom"` o `"all"`, vidrio esmerilado), `counter` (mostrador sobre el antepecho) y `sign` (un paño esmerilado con letras: `text`, `from`, `to`, `face`, `panels`; solo texto, sin logos). El visor reparte cada vidrio por tramos y le da a cada tramo el estilo del local con estilo que tiene pegado (a menos de 0,6 m). Un frente `extra` de `glazeFronts` ya no tapa las puertas de `passages` con `leaf`. Los ids de los locales (`pb-046`) se numeran en el orden en que el build los encuentra: si se agrega o se parte un local, los siguientes cambian de número; por eso el config ubica todo por punto y no por id.
+
+**Escalones sueltos (`landmarks` con `kind: "steps"`).** Para un desnivel chico dentro de una planta: `at` (centro), `dir` (hacia dónde suben), `len`, `width` y `n` (cantidad). Se dibujan bajitos y la persona pasa por encima, porque el piso de atrás no se levanta. `noDoors` saca la hoja de una puerta del plano pero deja el vano: si la puerta no existe, hay que cerrarlo con un `edges`.
+
+**Zonas que no se arman como local.** Un local necesita un lugar libre de unos 1,4 m de ancho; un pasillo más angosto o un baño lleno de tabiques quedan sin local (se ven en blanco y no tienen nombre). `PROBE_ROOM="pb,x,y" node tools/build.mjs …` dice en qué quedó un punto, y `PROBE="pb,x,y,radio"` lista las capas del DWG que hay cerca. Para un baño así se limpia el interior con un `passages` `early` ancho y se sacan las puertas de los boxes con `noDoors`. Una mesa redonda indicada por alguien del edificio va como `landmarks` con `kind: "table"` (`at`, `d` diámetro, `list: false`).
+
+**Paños ciegos y ventanillas.** Un tabique fino entre una oficina y el hall se convierte solo en frente vidriado; si en la realidad es un paño ciego, el `edges` lleva `"solid": true`. El estilo de frente `ventanilla` (paños bajos blancos, marco oscuro, banderola de vidrio; con `counter` suma el mostrador) es el de la Mesa de entrada general, y su `sign` con `"even": true` escribe todas las líneas del mismo tamaño. Ojo con `noDoors`: saca toda puerta a menos de 0,6 m del punto.
+
+**Una oficina en varios locales.** Si dos o más locales vecinos están anotados con el mismo nombre (y la misma área), el visor los trata como una sola oficina: un renglón en el buscador y el directorio, un cartel, se pintan juntos y la ficha suma los metros. **Puertas que no son de madera:** `doorStyles` con un punto en la bisagra y `style` `"blanca"` o `"vidrio"`. **Pasillos angostos:** `fill` con `at` (un punto del tramo sin local) e `into` (un punto del local vecino al que se suma).
+
+**Bloques macizos y frentes acotados.** `solids` (`level`, `rect`) rellena un rectángulo como pared maciza; conviene que no pase de 1,2 m de ancho. En `fronts`, `only: [x0, y0, x1, y1]` limita qué vidrios toman ese estilo (sirve cuando un local toca frentes de otros), el estilo `aluminio` es vidrio casi de piso a techo con marco blanco, y `sign.size` fija el tamaño de letra. Un tabique entre dos locales no se vidria solo: se pide con `glazeFronts.extra`.
+
+**Puertas y vanos.** Para cada puerta el build busca las dos jambas y guarda el vano en `frames`; el visor le pone marco, picaporte y, arriba, banderola de vidrio (en un frente vidriado) o dintel (en una pared, solo al caminar). En un `passages` con `leaf`, `from` y `to` son las dos puntas del vano a lo largo del muro: la hoja se acomoda sola, con la bisagra en una jamba y abriendo hacia el local más chico. En `doorStyles`, `at` es el centro del vano. El build tarda unos 5 segundos; si imprime «puerta sin vano», a esa puerta le falta una jamba.
+
+**Puertas dobles y entrada principal.** El build reconoce una puerta doble cuando dos arcos del mismo radio se tocan en la punta: las dos hojas cierran una contra la otra y comparten el marco. Si el plano no dibuja una de las jambas, usa el largo de la hoja. La entrada usa `doorStyles` «templado» (hoja de vidrio sin marco, con barral) y `fronts` «vidriera» (paño de piso a techo sobre zócalo). La vidriera que se ve desde la calle va aparte, en `exterior.glazing`: si se mueve la entrada, hay que correr también esos tramos.
+
+Los dos costados de la entrada son todo vidrio, sin pared detrás, y pasando el pilar norte siguen ventanas sobre una pared baja (`glazeFronts.extra`). En `exterior.glazing`, `clear: true` hace que desde la calle se vea el interior.
+
+**Carteles de oficina.** El visor pone un cartel con el nombre arriba de cada puerta que lleva a una oficina con nombre, del lado del pasillo (`buildPlates`). Sale de los nombres cargados: si se corrige un nombre, el cartel cambia solo. Una oficina sin puerta en el plano se agrega en `plates`: `of` es un punto adentro, `at` el punto de la pared y `face` hacia dónde mira.
+
+**Escaleras.** Se arman por tramos (`flightParts`, `landingParts`, `railParts`): peldaños con nariz, losa lisa por debajo, descanso donde el plano deja un hueco grande entre peldaños y baranda de madera. En `stairs`, `steps` fija cuántos peldaños lleva cada tramo y `words` las palabras pintadas en las contrahuellas, de abajo hacia arriba.
+
+**Pilares y paredes pintadas.** `noColumns` saca un pilar del plano que no existe en el edificio (un punto cerca del centro). `paint` pinta la parte de los muros que cae en un rectángulo (`rect`, `color`) hasta la altura del frente; arriba sigue la faja blanca. En `glazeFronts.extra`, `"joins": true` estira los tabiques hasta la línea del frente para que no quede un hueco en el encuentro.
+
+**Cámara y escaleras al caminar.** Al cruzar una puerta la cámara baja por debajo del dintel y después queda del mismo lado que la persona (`gate` y `camLow` en `walkCamera`). El botón de subir o bajar por una escalera sólo aparece si se llega caminando hasta ella, no a través de una pared (`stepsTo`). Los locales con otra planta encima tienen cielorraso propio, salvo los de doble altura o con escalera.
+
+**Cambiar de planta caminando.** Los botones de planta no cortan la caminata: se sigue en el lugar transitable más cercano de la planta elegida (`walkToFloor`, `roomySpot`). Si había una guía en marcha, se corta y se avisa. `exterior.slabs` dibuja el borde de una losa que sobresale sobre la vereda.
+
+**Animaciones.** Todo lo que se mueve pasa por `fxTick` y respeta «reducir movimiento» del sistema.
+- *Persona* (`animAvatar`): cuerpo articulado; el pie que apoya queda clavado en el piso y la pierna se acomoda sola. La zancada sale de la velocidad.
+- *Escaleras* (`takeStairs`, `climbTick`): se suben escalón por escalón; el recorrido (`L.ways`) sale de los mismos tramos con que se dibujan. Donde la losa de arriba no tiene hueco, esa parte se funde. `openLandings` corta la baranda y el piso donde llega una escalera que sale al vacío; en la grilla, 3 = aire.
+- *Puertas* (`doorsTick`): abiertas en el plano y en 3D; al caminar están cerradas y se abren cuando el camino las cruza.
+- *Vistas* (`lvStart`, `flyTo`): la planta elegida levanta sus muros, «Pisos» separa el edificio y al entrar a caminar la cámara baja planeando.
+- *Recorrido* (`routeTick`): la línea se dibuja sola hasta el destino, que se marca con ondas y, al caminar, con una columna de luz.
+- *Viento*: árboles y banderas; con el mapa quieto no se redibuja, para no gastar batería.
+
+**Sala de reuniones y Planeamiento (28 de diciembre de 2026).** Marcado por el usuario: a la Sala de reuniones se entra desde el pasillo de atrás (puerta en su pared sur). Jefe CISI ya no existe; la pared del pasillo sigue derecho y ese espacio es parte de la Subdirección de Planeamiento y Presupuesto.
+
+**Huecos de piso (config `openings`).** Por donde pasa una escalera o una rampa se corta la losa: `rect` es el hueco, `walk` la parte que no se pisa (si es menor), `keep` las orillas por donde se sale (n, s, e, o; ahí no va baranda), `parapet` pone parapeto en vez de baranda de madera. Con `under: true` no hay hueco: marca el pie de una escalera, que no se atraviesa. La construcción los resta de la grilla (valor 3 = aire). La escalera del sudeste es de ida y vuelta y la bajada al estacionamiento termina frente a la puerta doble, según las líneas del DWG.
+
+**Celular.** Parado (hasta 760 px de ancho) el buscador va abajo; acostado (hasta 520 px de alto) va al costado y, al navegar, el cartel de indicaciones y la tarjeta quedan a la izquierda con el mapa libre a la derecha. Los nombres del mapa no se dibujan cuando quedarían tapados por el minimapa o una botonera.
+
+**Losa.** Cada planta trae `slab`: los rectángulos de piso que no son local ni vacío (debajo de los muros y en recovecos). Con eso se cierra el cielorraso de la planta de abajo. Los conductos (un rectángulo chico con una diagonal) se arman macizos.
+
+**Estacionamiento a triple altura.** Sobre el estacionamiento no hay piso de planta baja: se ve desde el subsuelo hasta el techo de la planta alta (indicado por el usuario, diciembre de 2026). Son tres `openings` en planta baja y un vacío en planta alta con `"walls": true`, que indica que lo rodean paredes enteras y no la baranda de una galería. En la vista 3D, por los huecos se ven todas las plantas de abajo (`peeksOf`). La entrada de autos sobre 9 de Julio va abierta: en el plano es un portón de dos hojas. La salida es por Lavalle, por la franja del lado este, con una rampa igual (indicado por el usuario; el largo se copió de la de entrada). Esa franja queda fuera del rectángulo de `outline` y se suma con `also` en el nivel: una lista de rectángulos `[x0, y0, x1, y1]` en metros del mapa.
+
+**Lugares para autos.** Las capas del rol `bays` (en el Palacio, `COCHERAS`) se pintan como líneas amarillas en el piso y en el minimapa. No se dibujan los lugares que pisan una rampa: el plano trae 42 y se ven 37. El build avisa cuántos saltea.
+
+**Rampas caminables.** En modo Caminar se baja y se sube por las rampas (`landmarks` de tipo `ramp`) con las teclas, el joystick o tocando la rampa o el piso del otro lado; en la mitad cambia la planta. Los recorridos no las usan: son para autos y muy empinadas (cerca del 20 %). `outdoor` acepta varias veredas; en el Palacio, 9 de Julio y Lavalle.
+
+**En el celular.** El visor baja solo el detalle (puntos por píxel) si los cuadros vienen lentos, y lo recupera si el equipo da. Con la persona quieta en modo Caminar dibuja a unos 20 cuadros por segundo para gastar menos batería. Mientras guía un recorrido pide que la pantalla no se apague (Wake Lock), si el navegador lo permite.
+
+**Indicaciones.** El listado de pasos y la guía salen de la misma lista (`routeMans` en `viewer/index.html`): giros, escaleras, oficinas por las que hay que pasar y de qué lado queda la puerta de destino, según hacia dónde mira la puerta. Las referencias («a la altura de…», «pasando…») son sólo lugares que se ven desde ahí, sin paredes en el medio, y no se repiten en giros seguidos. Salen de los nombres cargados: si se corrige uno, cambian solas.
+
+**Oficinas ajenas.** Para el ruteo, cruzar una oficina con nombre que no es la de salida ni la de llegada cuesta 6 veces más (`CROSS` en `viewer/index.html`). Así se va por el pasillo cuando la oficina tiene puerta propia, aunque sea un poco más largo, y sólo se pasa por otra oficina si no hay otra entrada.
+
+**Fila norte de oficinas.** De la Mesa de entrada general a Habilitación, las oficinas llegan hasta la línea de columnas (y 56,65) y no hasta y 50 como en el plano (indicado por el usuario, diciembre de 2026). El fondo es pared ciega, sin ventanas (confirmado por el usuario). El espacio que queda detrás de los dos baños se sumó a Planeamiento y a Habilitación; es un supuesto.
+
+**Vereda y vacíos.** `outdoor` marca un rectángulo de vereda por el que se puede caminar; sirve para llegar a locales que sólo dan a la calle, como el cajero. Los `voids` de la planta más alta llevan techo a la altura de esa planta en el modo caminata (el hall no, porque tiene la bóveda). Un local que en realidad es macizo se rellena con `solids`.
+
 **Buscador.** El puntaje pesa más lo que coincide con el nombre o el tipo de local que lo que coincide con el área o las palabras clave; acepta plurales, raíces («estacionar») y un error de tipeo; a igual puntaje van primero los lugares de tu planta. Las entradas (`entrances`) y las escaleras con nombre también se buscan («salida», «escalera del hall») como puntos `nolabel` (su cartel ya lo dibuja el plano). Sin resultados, ofrece Recepción, Atención ciudadana y Mesa de entrada para orientarse. En vista de una sola planta el encuadre usa el contorno de esa planta (`L.bbox`).
 
 **Recorridos entre plantas.** Un recorrido que cambia de planta abre solo la vista «Pisos» y muestra únicamente las plantas que recorre (`allLevels()`, bandera `autoAll`); al cerrar el recorrido o pedir uno de una sola planta vuelve a la vista 3D. La indicación del cambio de planta nombra la escalera («Subí por la escalera de la entrada hasta Planta alta»): usa el `name` del conector o el de la escalera dibujada en alguna de sus puntas.
