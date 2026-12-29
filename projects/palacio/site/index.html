@@ -51,6 +51,9 @@ header svg.curve{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;transition:opacity .22s}
 #labels.mv{opacity:0}
 .lb{position:absolute;transform:translate(-50%,-50%);font-size:12.5px;font-weight:700;color:var(--ink);background:rgb(255 255 255/.86);padding:2px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 2px rgb(16 43 87/.08);pointer-events:auto;cursor:pointer;max-width:230px;overflow:hidden;text-overflow:ellipsis;border:0}
+.lb .tx{display:block;min-width:0}.lb .tx span{display:block;overflow:hidden;text-overflow:ellipsis;max-width:214px}
+.lb.sm{font-size:11.5px;line-height:1.22;padding:3px 8px;border-radius:10px;text-align:center}.lb.sm .tx span{max-width:156px}.lb.two{border-radius:10px;line-height:1.22;text-align:center;padding:3px 9px}
+@media (prefers-reduced-motion:no-preference){.lb{animation:lbIn .18s ease-out}@keyframes lbIn{from{opacity:0}}}
 .lb.sel{background:var(--pri);color:#fff}
 .lb.lvl{background:var(--inst);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;letter-spacing:.02em;transform:translate(0,-50%);box-shadow:var(--sh-soft)}
 .lb.st{background:transparent;box-shadow:none;color:#fff;text-shadow:0 1px 3px rgb(16 43 87/.55);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:800;pointer-events:none}
@@ -280,7 +283,7 @@ body.walking:not(.navigating) #toast{bottom:auto;top:calc(var(--head) + 16px)}
 @media (max-width:760px) and (min-height:521px),(max-width:560px){
   #mini{left:10px;top:calc(var(--head) + 84px);width:112px;height:112px}
   body.navigating #mini{top:calc(var(--head) + 106px);width:100px;height:100px}
-  body.navigating #toast{left:calc(50% + 54px);max-width:calc(100vw - 136px)}
+  body.navigating #toast{left:calc(50% + 54px);width:max-content;max-width:calc(100vw - 136px);border-radius:1.2rem;text-align:center;font-size:.84rem;line-height:1.3}
   body.walking:not(.navigating) #toast{top:calc(var(--head) + 206px);width:max-content;max-width:calc(100vw - 32px);border-radius:1.2rem;text-align:center}
   #hud{left:50%;bottom:146px;max-width:calc(100vw - 20px)}
   .hudmsg{font-size:.88rem;padding:8px 14px}
@@ -1725,8 +1728,8 @@ function frameView(instant) {
   }
   if (bb) for (const x of [bb[0], bb[2]]) for (const y of [bb[1], bb[3]]) for (const yy of [y0, y1]) corners.push(toV(x, y, yy));
   else for (const sx of [-0.5, 0.5]) for (const sz of [-0.5, 0.5]) for (const yy of [y0, y1]) corners.push(new THREE.Vector3(sx * size.x + (showAll && sx > 0 ? (side ? 18 : 12) : 0), yy, sz * size.y)); // en «Pisos», lugar a la derecha para el cartel de cada planta
-  // en el celular vertical manda el ancho: casi de frente el edificio entra más grande que girado
-  const dir = mode3d ? (showAll ? new THREE.Vector3(-0.3, 0.5, 0.8) : new THREE.Vector3(!side && h > w * 1.25 ? -0.09 : -0.25, 0.8, 0.6)).normalize() : new THREE.Vector3(0, 1, 0.0002);
+  // en el celular vertical manda el ancho: casi de frente el edificio entra más grande que girado, y mirando más desde arriba se aprovecha el alto
+  const dir = mode3d ? (showAll ? new THREE.Vector3(-0.3, 0.5, 0.8) : !side && h > w * 1.25 ? new THREE.Vector3(-0.09, 1.2, 0.6) : new THREE.Vector3(-0.25, 0.8, 0.6)).normalize() : new THREE.Vector3(0, 1, 0.0002);
   const fov = (camera.fov * Math.PI) / 180, q = new THREE.Vector3();
   const keep = [camera.position.clone(), camera.quaternion.clone()];
   camera.up.set(0, 1, 0);
@@ -1816,12 +1819,28 @@ $('#zHome').onclick = () => { if (walk.on) return; frameView(); };
 $('#floors').onclick = (e) => { const b = e.target.closest('.fl'); if (!b) return; if (walk.on) { walkToFloor(b.dataset.l); return; } const all = showAll; if (all) { showAll = false; syncViews(); } setLevel(b.dataset.l, all); };
 
 // ---------- etiquetas HTML
-let dirty = true, labelPool = [];
+let dirty = true;
 const OVER = ['#mini', '#joy', '#floors', '#views', '#zoom', '#hudMsg', '#hudBar', '#navTop', '#navCard', '#panel'].map((s) => $(s));
 function levelY(L) { return walk.on ? L.elevation : showAll ? L.ordinal * GAP : 0; }
+// tamaño real de cada cartel, medido con su letra. Los nombres largos van en dos renglones parejos en lugar de cortarse
+const lbCtx = document.createElement('canvas').getContext('2d'), lbSize = new Map();
+document.fonts?.ready.then(() => { lbSize.clear(); dirty = true; });
+function labelBox(text, px, small, extra) {
+  const k = px + (small ? 's' : 'l') + extra + text; let b = lbSize.get(k); if (b) return b;
+  lbCtx.font = `700 ${px}px ${FONT}`; const m = (s) => lbCtx.measureText(s).width;
+  let lines = [text]; const ws = text.split(' ');
+  if (ws.length > 1 && m(text) > (small ? 84 : 170)) { let best = Infinity; for (let i = 1; i < ws.length; i++) { const a = ws.slice(0, i).join(' '), c = ws.slice(i).join(' '), q = Math.max(m(a), m(c)); if (q < best) { best = q; lines = [a, c]; } } }
+  const max = small ? 156 : 214;
+  b = { w: Math.min(max, Math.max(...lines.map(m))) + 18 + extra, h: lines.length * px * 1.22 + 7, html: lines.map((l) => `<span>${esc(l)}</span>`).join(' ') };
+  lbSize.set(k, b); return b;
+}
+const lbAreas = new Map(), lbArea = (r) => { const k = r.id + r.name; if (!lbAreas.has(k)) lbAreas.set(k, grpArea(r) || r.area || 9); return lbAreas.get(k); };
+const lbEls = new Map(); let lbShown = new Set();
 function updateLabels() {
   const w = stage.clientWidth, h = stage.clientHeight;
-  const items = [];
+  const items = [], small = w <= 760 || h <= 520, px = small ? 11.5 : 12.5;
+  // en pantallas chicas, con un recorrido a la vista sólo quedan los lugares que nombran las indicaciones
+  const refs = small && route && !walk.on ? new Set(nav.refs || []) : null;
   const vis = walk.on ? [walk.L] : showAll ? allLevels() : [cur];
   // al caminar: solo lo cercano y a la vista (sin muro en el medio)
   const navTop = walk.on && nav.on && nav.cam === 'top';
@@ -1835,6 +1854,7 @@ function updateLabels() {
       if (filter && r.category !== filter && r !== selected) continue;
       if (!near(r.anchor)) continue;
       if (r._dupOf && r !== selected) continue;
+      if (refs && r !== selected && !refs.has(r.name)) continue;
       items.push({ kind: 'room', r, text: r.name, p: toV(r.anchor[0], r.anchor[1], levelY(L) + (hy || 1.2)), pr: walk.on ? 1e4 - Math.hypot(r.anchor[0] - walk.x, r.anchor[1] - walk.y) : r === selected ? 1e9 : hiZone && r.zone === hiZone ? 1e6 + r.area : r.area });
     }
     for (const p of L.pois) if (near(p.at)) { const ico = p.type === 'stairs' && !p.name && !walk.on; items.push({ kind: 'poi', type: p.type, ico, text: p.type === 'stairs' ? p.name || 'Escalera' : 'Ascensor', p: toV(p.at[0], p.at[1], levelY(L) + (hy || 1.6)), pr: ico ? 4e8 : 5e8 }); }
@@ -1854,8 +1874,10 @@ function updateLabels() {
   });
   if (origin && !walk.on && (showAll || origin.level === cur.id)) items.push({ kind: 'pin', text: 'Usted está aquí', p: toV(origin.at[0], origin.at[1], levelY(levels.find((L) => L.id === origin.level)) + 2.6), pr: 3.5e9 });
   if (route && (walk.on ? nav.on && route.to.level === walk.L.id : showAll || route.to.level === cur.id)) items.push({ kind: 'pin', dest: true, text: 'Destino', p: toV(route.to.at[0], route.to.at[1], levelY(levels.find((L) => L.id === route.to.level)) + 2.6), pr: 4e9 });
+  for (const it of items) { it.key = it.kind + '|' + (it.r ? it.r.id : it.text + '|' + it.p.x.toFixed(1) + '|' + it.p.z.toFixed(1)); if (it.kind === 'room' && lbShown.has(it.key) && it.pr < 1e6) it.pr *= 1.4; if (small && !walk.on && it.kind === 'room' && it.pr < 1e5 && (it.r.category === 'public' || it.r.category === 'event')) it.pr *= 12; } // el que ya se ve tiene preferencia: al girar no saltan unos por otros
   items.sort((a, b) => b.pr - a.pr);
-  const placed = []; let n = 0;
+  const persp = h / (2 * Math.tan((camera.fov * Math.PI) / 360));
+  const placed = [], shown = new Set(), gx = small ? 8 : 4, gy = small ? 6 : 3; let names = 0;
   // borde izquierdo útil: en pantallas anchas, el panel abierto tapa esa franja
   const lx = WIDE.matches && !$('#panel').classList.contains('min') ? $('#panel').getBoundingClientRect().right - stage.getBoundingClientRect().left + 8 : 6;
   // lo que flota sobre el mapa (minimapa, botoneras, tarjetas): un nombre que asoma cortado por detrás no se lee
@@ -1870,27 +1892,41 @@ function updateLabels() {
     const v = it.p.clone().project(camera);
     if (v.z > 1 || v.x < -1.1 || v.x > 1.1 || v.y < -1.1 || v.y > 1.1) continue;
     let x = (v.x + 1) / 2 * w; const y = (1 - v.y) / 2 * h;
-    const bw = it.ico ? 26 : Math.min(230, it.text.length * 7 + 22), bh = 22;
+    const mpx = persp / camera.position.distanceTo(it.p); // píxeles por metro en ese punto
+    if (small && !walk.on && it.kind === 'poi' && it.type !== 'elevator' && it.pr < 1e9 && mpx < 11) it.ico = true;
+    if (it.kind === 'room' && it.r.landmark && it.r.category === 'stairs' && small && !walk.on && mpx < 11 && it.r !== selected) it.ico = true;
+    const icon = it.kind === 'poi' || it.kind === 'pin' || (it.kind === 'room' && it.r.landmark && it.r.category === 'stairs');
+    const box = it.ico ? { w: 26, h: 24, html: '' } : labelBox(it.text, it.kind === 'room' && !icon ? px : 11.5, small && it.kind !== 'street' && it.kind !== 'level' && it.kind !== 'pin', icon ? 15 : it.kind === 'level' ? 10 : 0), bw = it.kind === 'street' ? box.w * 1.12 + it.text.length * 2.6 : box.w, bh = box.h + (it.kind === 'level' ? 6 : 0); // las calles van en mayúsculas y espaciadas
+    // en pantallas chicas un nombre aparece cuando casi entra en su oficina; acercándose van apareciendo los demás. De lejos quedan los pocos más grandes, con aire alrededor
+    let air = 0, room = refs && it.kind === 'room' ? 18 : 0;
+    if (small && it.kind === 'room' && !it.ico && it.r !== selected) {
+      if (walk.on) { if (names >= 4) continue; }
+      else if (!refs) { const side = Math.sqrt(lbArea(it.r)) * mpx; room = side * (lbArea(it.r) >= 300 ? 0.45 : 0.3); if (bw > side * (lbShown.has(it.key) ? 1.75 : 1.5)) { if (names >= 5) continue; air = 7; } }
+    }
+    if (it.kind === 'street' && (x - bw / 2 < lx - 10 || x + bw / 2 > w + 6)) continue; // correrlo mucho lo sacaría de su calle
     if (it.kind === 'pin' || (x > lx - 2 && x < w - 4)) x = Math.max(lx + bw / 2, Math.min(w - bw / 2 - 6, x)); // los carteles con el punto a la vista no se cortan en el borde
     else if (it.kind === 'street' && (x - bw / 2 < lx || x + bw / 2 > w - 4)) continue; // un nombre de calle cortado al medio no dice nada
-    if (it.kind !== 'pin' && y - bh / 2 < 6) continue; // asomaría cortado por debajo de la barra azul
-    if (placed.some((q) => Math.abs(q[0] - x) < (q[2] + bw) / 2 && Math.abs(q[1] - y) < bh)) continue;
+    if (it.kind === 'level') { /* va a la derecha del punto, sin recorte */ } else if (it.kind !== 'pin' && y - bh / 2 < 6) continue; // asomaría cortado por debajo de la barra azul
+    if (it.kind === 'level') x += bw / 2; // este cartel arranca en su punto y sigue a la derecha
+    const hits = (x) => placed.some((q) => Math.abs(q[0] - x) < (q[2] + bw) / 2 + gx + air && Math.abs(q[1] - y) < (q[3] + bh) / 2 + gy + air);
+    if (hits(x)) { const dx = room && [0.35, -0.35, 0.7, -0.7, 1, -1].map((k) => k * room).find((d) => x + d - bw / 2 > lx && x + d + bw / 2 < w - 6 && !hits(x + d)); if (!dx) continue; x += dx; } // en un local grande el nombre se corre un poco antes que desaparecer
     if (it.kind !== 'pin' && !(it.kind === 'room' && it.r === selected) && covered(x, y, bw * 0.92, bh)) continue;
-    placed.push([x, y, bw]);
-    let el = labelPool[n];
-    if (!el) { el = document.createElement('button'); el.type = 'button'; el.tabIndex = -1; labelsEl.appendChild(el); labelPool.push(el); } // con Tab no se pasa por cada cartel del mapa: lo mismo está en el buscador y el directorio
-    el.style.display = '';
-    el.style.left = x + 'px'; el.style.top = y + 'px';
-    if (it.kind === 'room' && it.r.landmark && it.r.category === 'stairs') { el.className = 'lb poi'; el.innerHTML = ICON.stairs + esc(it.text); el.dataset.id = it.r.id; el.tabIndex = -1; } // escaleras cargadas como punto con nombre: con el mismo cartel azul que las del plano
-    else if (it.kind === 'room') { el.className = 'lb' + (it.r === selected ? ' sel' : ''); el.textContent = it.text; el.dataset.id = it.r.id; el.tabIndex = -1; }
-    else if (it.kind === 'street') { el.className = 'lb st'; el.textContent = it.text; el.dataset.id = ''; }
-    else if (it.kind === 'level') { el.className = 'lb lvl'; el.textContent = it.text; el.dataset.id = ''; el.dataset.lv = it.L.id; }
-    else if (it.kind === 'pin') { el.className = 'lb poi pin' + (it.dest ? ' dest' : ''); el.innerHTML = ICON.pin + esc(it.text); el.dataset.id = ''; }
-    else { el.className = 'lb poi' + (it.ico ? ' ico' : ''); el.innerHTML = ICON[it.type] + (it.ico ? '' : esc(it.text)); el.dataset.id = ''; }
-    el.title = it.ico ? it.text : ''; if (it.ico) el.setAttribute('aria-label', it.text); else el.removeAttribute('aria-label');
-    n++;
+    placed.push([x, y, bw, bh]); shown.add(it.key); if (it.kind === 'room') names++;
+    let el = lbEls.get(it.key);
+    if (!el) { el = document.createElement('button'); el.type = 'button'; el.tabIndex = -1; labelsEl.appendChild(el); lbEls.set(it.key, el); } // con Tab no se pasa por cada cartel del mapa: lo mismo está en el buscador y el directorio
+    const cls = it.kind === 'street' ? 'lb st' : it.kind === 'level' ? 'lb lvl' : it.kind === 'pin' ? 'lb poi pin' + (it.dest ? ' dest' : '') : icon ? 'lb poi' + (it.ico ? ' ico' : '') : 'lb' + (it.r === selected ? ' sel' : '');
+    const sig = cls + '|' + small + '|' + it.text + '|' + box.w;
+    if (el._sig !== sig) {
+      el._sig = sig; el.className = cls + (small ? ' sm' : '') + (bh > 28 && box.html ? ' two' : '');
+      el.innerHTML = (icon ? (it.kind === 'pin' ? ICON.pin : it.kind === 'room' ? ICON.stairs : ICON[it.type]) : '') + (box.html ? `<span class="tx">${box.html}</span>` : '');
+      el.dataset.id = it.kind === 'room' ? it.r.id : ''; if (it.kind === 'level') el.dataset.lv = it.L.id;
+      el.title = it.ico ? it.text : ''; if (it.ico) el.setAttribute('aria-label', it.text); else el.removeAttribute('aria-label');
+    }
+    el.style.left = (it.kind === 'level' ? x - bw / 2 : x) + 'px'; el.style.top = y + 'px'; if (el.style.display) el.style.display = '';
   }
-  for (let i = n; i < labelPool.length; i++) labelPool[i].style.display = 'none';
+  for (const [k, el] of lbEls) if (!shown.has(k)) { if (el.style.display !== 'none') el.style.display = 'none'; }
+  if (lbEls.size > 400) for (const [k, el] of lbEls) if (!shown.has(k)) { el.remove(); lbEls.delete(k); }
+  lbShown = shown;
 }
 labelsEl.onclick = (e) => {
   const b = e.target.closest('.lb');
@@ -2499,7 +2535,7 @@ function startRoute(target, keep) {
     steps.push({ level: to.level, at: target.street[0], kind: turnSide(ent.at, target.street) === 'izquierda' ? 'left' : 'right', text: `Salí a la vereda por ${/^(entrada|puerta)/i.test(ent.name) ? 'la ' + lowFirst(ent.name) : ent.name}, doblá a la ${turnSide(ent.at, target.street)} y caminá unos ${Math.round(len(target.street))} m: la puerta de ${to.name} da a la calle.` }, { level: to.level, at: to.at, kind: 'arrive', text: `Llegaste a ${to.name}.` });
   } else steps = buildSteps(legs, origin, to);
   const dist = legs.reduce((s, l) => s + len(l.pts), 0);
-  route = { from: origin, to, legs, steps, dist };
+  route = { from: origin, to, legs, steps, dist }; nav.refs = routeMans(legs, origin, to).flatMap((m) => [m.lm, m.pass, m.room]).filter(Boolean);
   selected = target; paintRooms();
   // un recorrido que cambia de planta se muestra en «Pisos»: se ve entero, con la subida entre plantas
   let reframe = !keep;
