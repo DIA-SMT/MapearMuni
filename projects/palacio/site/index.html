@@ -226,6 +226,7 @@ body.navigating #toast{bottom:auto;top:calc(var(--head) + 128px)}
 #bEditOff{display:none;border-color:var(--ama);color:var(--ama)}
 #bEditOff:hover{background:var(--ama);color:var(--ink)}
 body.editing #bEditOff{display:inline-flex}
+body.public #bMenu,body.public #menu,body.public #drop{display:none!important}
 .menu{position:fixed;right:14px;top:calc(var(--head) - 4px);background:#fff;border-radius:1.25rem;box-shadow:var(--sh-lift);padding:6px;min-width:250px;z-index:40;display:grid;gap:2px;outline:1px solid rgb(223 231 243/.7)}
 .menu[hidden]{display:none}
 .mi{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border:0;background:transparent;border-radius:.9rem;font-weight:700;font-size:.92rem;color:var(--ink);text-align:left}
@@ -475,6 +476,9 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } cat
 const stage = $('#stage'), labelsEl = $('#labels');
 THREE.ColorManagement.legacyMode = false; // colores en sRGB, luz en lineal
 const TOUCH = matchMedia('(pointer:coarse)').matches;
+// editar datos y cargar otro edificio: en esta máquina y en el artefacto privado. En la página pública no aparecen ni se puede llegar por otro lado
+const CAN_EDIT = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || /(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname);
+document.body.classList.toggle('public', !CAN_EDIT);
 const WIDE = matchMedia('(min-width:761px),(min-width:561px) and (max-height:520px)'); // panel al costado (computadora, tableta o celular acostado) o abajo (celular parado)
 if (TOUCH) document.body.classList.add('touch');
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -1351,8 +1355,8 @@ function load(data) {
     rooms.push(room); byId.set(room.id, room);
   }
   buildRoof(); buildExterior();
-  annotations = (store.get('ann:' + B.id) || B.annotations || []).slice();
-  publicUrl = store.get('url:' + B.id) || B.publicUrl || '';
+  annotations = ((CAN_EDIT && store.get('ann:' + B.id)) || B.annotations || []).slice();
+  publicUrl = (CAN_EDIT && store.get('url:' + B.id)) || B.publicUrl || '';
   applyAnnotations(); buildPlates(); paintRooms();
   $('#bName').innerHTML = esc(B.name) + '<i aria-hidden="true"></i>';
   $('#bSub').textContent = ['Mapa interior', B.subtitle].filter(Boolean).join(' · ');
@@ -2137,7 +2141,7 @@ function openRoom(r) {
     ${isOrigin ? '' : `<div class="row"><button class="cta wide" data-act="go">${I_ROUTE}Cómo llegar</button></div>`}
     <div class="acts two"><button class="mini" data-act="share">${I_SHARE}Compartir</button><button class="mini" data-act="here" aria-pressed="${isOrigin}">${I_HERE}${isOrigin ? 'Partís de acá' : 'Estoy acá'}</button></div>
   </div>
-  ${!r.named ? '<p class="note">Este local todavía no tiene nombre cargado. Se le puede asignar desde «Editar datos».</p>' : ''}`;
+  ${!r.named ? '<p class="note">Este local todavía no tiene nombre cargado.' + (CAN_EDIT ? ' Se le puede asignar desde «Editar datos».' : '') + '</p>' : ''}`;
   setHash(r.id);
 }
 function focusOn(at, L) {
@@ -3453,7 +3457,6 @@ function pickFrom(target) {
   $('#pbody').innerHTML = `<button class="back" data-act="pickBack">${I_BACK}Volver</button>
   <div class="eyebrow"><span class="leaf" aria-hidden="true"></span>¿Dónde estás?</div>
   <h2>Elegí tu punto de partida</h2>
-  <p class="note" style="margin-top:4px">Si tenés cerca un cartel con código QR, escanealo con la cámara del celular: el mapa se abre sabiendo dónde estás.</p>
   <div class="plist">${HAS_GEO && B.geo ? `<button class="pitem" data-act="fromGps">${I_GPS}<span><b>Usar mi ubicación</b><small>Con el GPS del celular; desde afuera elige la entrada más cercana</small></span></button>` : ''}${ents.map((e, i) => `<button class="pitem" data-act="fromEnt" data-i="${i}">${ICON.entrance}<span><b>${esc(e.name)}</b><small>${esc(levels.find((L) => L.id === e.level)?.name || '')}</small></span></button>`).join('')}
   <button class="pitem" data-act="fromMap">${I_HERE}<span><b>Marcar en el mapa</b><small>Tocá el lugar donde estás</small></span></button></div>
   <div class="field"><label for="fromQ">Estoy en…</label><input id="fromQ" type="search" placeholder="Buscá la oficina donde estás" autocomplete="off"></div>
@@ -3600,7 +3603,7 @@ function editRoom(r) {
   <div class="row"><button class="cta" data-act="saveRoom">Guardar</button><button class="sec" data-act="resetRoom">Quitar cambios</button></div>
   <p class="note">Id ${esc(r.id)} · el cambio queda atado a un punto del local, así sobrevive si se vuelven a procesar los planos.</p>`;
 }
-$('#bEdit').onclick = () => { if (walk.on) exitWalk(true); editing = !editing; $('#bEdit').setAttribute('aria-pressed', String(editing)); document.body.classList.toggle('editing', editing); route = null; drawRoute(); home(); };
+$('#bEdit').onclick = () => { if (!CAN_EDIT) return; if (walk.on) exitWalk(true); editing = !editing; $('#bEdit').setAttribute('aria-pressed', String(editing)); document.body.classList.toggle('editing', editing); route = null; drawRoute(); home(); };
 
 // ---------- archivos: otro edificio o cambios
 function ingest(obj) {
@@ -3617,9 +3620,9 @@ document.addEventListener('pointerdown', (e) => { if (!$('#menu').hidden && !e.t
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#menu').hidden) { closeMenu(); $('#bMenu').focus(); } });
 $('#bEditOff').onclick = () => $('#bEdit').click();
 $('#file').onchange = (e) => { const f = e.target.files[0]; if (f) readFile(f); e.target.value = ''; };
-addEventListener('dragover', (e) => { e.preventDefault(); $('#drop').classList.add('on'); });
+addEventListener('dragover', (e) => { e.preventDefault(); if (CAN_EDIT) $('#drop').classList.add('on'); });
 addEventListener('dragleave', (e) => { if (e.target === $('#drop')) $('#drop').classList.remove('on'); });
-addEventListener('drop', (e) => { e.preventDefault(); $('#drop').classList.remove('on'); const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+addEventListener('drop', (e) => { e.preventDefault(); $('#drop').classList.remove('on'); const f = e.dataTransfer.files[0]; if (f && CAN_EDIT) readFile(f); });
 
 // ---------- enlaces (#id, #ruta-id, #desde-id)
 let hashLock = false;
@@ -3778,7 +3781,7 @@ requestAnimationFrame(tick);
     load(JSON.parse(text));
     $('#loading').remove();
   } catch (e) {
-    $('#loading').innerHTML = '<div><b>No encontramos el archivo del edificio</b><p class="note">Cargá un <code>building.json</code> con el botón «Cargar edificio» o soltalo sobre la página.</p></div>';
+    $('#loading').innerHTML = !CAN_EDIT ? '<div><b>No pudimos cargar el mapa</b><p class="note">Revisá tu conexión y volvé a intentar.</p><button class="cta" style="margin-top:12px" onclick="location.reload()">Reintentar</button></div>' : '<div><b>No encontramos el archivo del edificio</b><p class="note">Cargá un <code>building.json</code> con el botón «Cargar edificio» o soltalo sobre la página.</p></div>';
   }
 })();
 // solo para pruebas en la máquina local

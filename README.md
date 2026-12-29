@@ -330,3 +330,11 @@ El ruteo cobra más caro caminar cerca de un muro, hasta 1 m (`WALLC` en el viso
 ## Video de referencia
 
 El usuario grabó el recorrido a pie del estacionamiento a la Dirección de IA (diciembre de 2026). Pasa por la escalera de la rampa, el pasillo de la fachada, la escalera de la entrada, la Radio, el hall de entrada, el control de acceso, el hall con la bóveda y el escenario, el hall central y la caja de Adm. gral., donde se entra a la Dirección de IA por la puerta este de la caja, a la altura de la Dirección (confirmada por el usuario). Sirvió para el panel del control de acceso (franja azul y estante bajo los lectores), las barandas macizas de las escaleras y el ancho de la bajada. Para sacar cuadros de un video sin ffmpeg: servir la carpeta con `tools/serve.mjs` (admite rangos) y dibujar cuadros de un `<video>` en canvas desde el navegador.
+
+## Publicación en la VPS
+
+El mapa publicado son sólo los dos archivos de `projects/palacio/site/`, servidos por nginx (sin puerto, base de datos ni procesos). En la VPS todo vive en `/srv/mapamuni`.
+
+- **Actualizar:** subir los cambios a `main` y, como root en la VPS, correr `/srv/mapamuni/desplegar.sh`. Revisa los archivos antes de cambiar la versión y, si el sitio no responde bien, vuelve solo a la anterior. Guarda las 3 últimas.
+- **Instalar de cero:** `despliegue/instalar.sh <dominio>`, una sola vez, con `desplegar.sh` en la misma carpeta.
+- **Edición:** «Editar datos» y «Cargar otro edificio» no aparecen en la página pública; siguen en `localhost`, al abrir el archivo y en el artefacto privado (`CAN_EDIT` en `viewer/index.html`).
