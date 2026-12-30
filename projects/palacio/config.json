@@ -4606,6 +4606,110 @@
       ],
       "d": 1.3,
       "src": "Mesa redonda en la Secretaría de Cultura. Marcado por el usuario sobre la vista 3D (diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "id": "puesto-golosinas",
+      "at": [
+        21.8,
+        29.5
+      ],
+      "name": "Puesto de Julio Lobo",
+      "kind": "stall",
+      "category": "public",
+      "table": [
+        21.25,
+        28.12,
+        22.4,
+        28.85
+      ],
+      "cabinet": [
+        20.6,
+        28.05,
+        21.2,
+        28.95
+      ],
+      "seat": [
+        21.95,
+        27.74
+      ],
+      "face": 1.5708,
+      "block": [
+        20.2,
+        27.4,
+        22.45,
+        28.95
+      ],
+      "keywords": "kiosco kiosko quiosco golosinas chocolates caramelos galletitas alfajores",
+      "text": "Puesto de golosinas, al pie de la escalera del hall central, debajo del descanso.",
+      "src": "Puesto y persona que lo atiende, según el video del usuario (30 de diciembre de 2026): mesa con mantel verde al lado del gabinete gris, contra la columna del descanso; se sienta del lado de la vidriera, mirando al hall. Nombre indicado por el usuario."
+    },
+    {
+      "level": "pb",
+      "id": "maceta-alta",
+      "kind": "planter",
+      "list": false,
+      "at": [
+        20.38,
+        29.42
+      ],
+      "shape": "square",
+      "h": 0.92,
+      "r": 0.21,
+      "plant": "fine",
+      "block": [
+        20.15,
+        29.18,
+        20.62,
+        29.66
+      ],
+      "src": "Visto en el video del usuario del puesto (30 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "id": "maceta-redonda",
+      "kind": "planter",
+      "list": false,
+      "at": [
+        19.78,
+        29.52
+      ],
+      "shape": "round",
+      "h": 0.46,
+      "r": 0.29,
+      "plant": "big",
+      "turn": 0.6,
+      "block": [
+        19.48,
+        29.22,
+        20.08,
+        29.82
+      ],
+      "src": "Visto en el video del usuario del puesto (30 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "id": "cantero-piedras",
+      "kind": "stones",
+      "list": false,
+      "at": [
+        17.65,
+        29.3
+      ],
+      "rect": [
+        17.05,
+        28.72,
+        18.3,
+        29.95
+      ],
+      "h": 0.17,
+      "block": [
+        17.05,
+        28.72,
+        18.3,
+        29.95
+      ],
+      "src": "Visto en el video del usuario del puesto (30 de diciembre de 2026). El tamaño es aproximado."
     }
   ],
   "rename": {
