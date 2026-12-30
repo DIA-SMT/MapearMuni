@@ -79,18 +79,6 @@
       "note": "Baranda norte del hall: en el plano es una línea punteada y la galería se confundía con el vacío."
     },
     {
-      "level": "pa",
-      "from": [
-        13.2,
-        38.1
-      ],
-      "to": [
-        17,
-        38.1
-      ],
-      "note": "Borde sur del vacío sobre el hall de entrada. Marcado por el usuario sobre el plano (diciembre de 2026)."
-    },
-    {
       "level": "pb",
       "from": [
         59.2,
@@ -1100,6 +1088,18 @@
       ],
       "solid": true,
       "note": "Une la pared este donde el plano corta en una columna (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        11.6,
+        30.85
+      ],
+      "to": [
+        17,
+        30.85
+      ],
+      "note": "Baranda donde termina el pasillo, junto a la escalera del hall. Marcado por el usuario sobre la vista 3D (30 de diciembre de 2026)."
     }
   ],
   "voids": [
@@ -1317,19 +1317,6 @@
       "to": [
         52.3,
         56.3
-      ],
-      "width": 0.9,
-      "note": "Puerta. Marcado por el usuario sobre el plano (diciembre de 2026)."
-    },
-    {
-      "level": "pa",
-      "from": [
-        6.1,
-        33.7
-      ],
-      "to": [
-        7.1,
-        33.7
       ],
       "width": 0.9,
       "note": "Puerta. Marcado por el usuario sobre el plano (diciembre de 2026)."
@@ -2012,16 +1999,16 @@
     {
       "level": "pa",
       "from": [
-        7.25,
-        30.83
+        8.7,
+        28.3
       ],
       "to": [
-        8.15,
-        30.83
+        8.7,
+        29.2
       ],
       "width": 0.7,
       "leaf": true,
-      "note": "Puerta aproximada de PA-64 hacia Circulación PA-27: el plano no dibuja su entrada (diciembre de 2026)."
+      "note": "Puerta aproximada de PA-64 hacia PA-66: el plano no dibuja su entrada. Se corrió el 30 de diciembre de 2026, porque donde estaba ahora es vacío."
     },
     {
       "level": "pa",
@@ -2040,20 +2027,6 @@
     {
       "level": "pa",
       "from": [
-        3.05,
-        36.43
-      ],
-      "to": [
-        3.95,
-        36.43
-      ],
-      "width": 0.7,
-      "leaf": true,
-      "note": "Puerta aproximada de PA-71 hacia PA-69: el plano no dibuja su entrada (diciembre de 2026)."
-    },
-    {
-      "level": "pa",
-      "from": [
         11.5,
         46.48
       ],
@@ -2068,16 +2041,16 @@
     {
       "level": "pa",
       "from": [
-        4.7,
-        46.48
+        7.5,
+        47.5
       ],
       "to": [
-        4.7,
-        47.38
+        7.5,
+        48.4
       ],
-      "width": 0.9,
+      "width": 0.7,
       "leaf": true,
-      "note": "Puerta aproximada de PA-76 hacia PA-71: el plano no dibuja su entrada (diciembre de 2026)."
+      "note": "Puerta aproximada de PA-76 hacia PA-77: el plano no dibuja su entrada. Se corrió el 30 de diciembre de 2026, porque donde estaba ahora es vacío."
     },
     {
       "level": "pa",
@@ -2096,16 +2069,16 @@
     {
       "level": "pa",
       "from": [
-        4.5,
-        55.28
+        8.5,
+        56.73
       ],
       "to": [
-        4.5,
-        56.18
+        9.4,
+        56.73
       ],
-      "width": 0.5,
+      "width": 0.7,
       "leaf": true,
-      "note": "Puerta aproximada de PA-91 hacia PA-71: el plano no dibuja su entrada (diciembre de 2026)."
+      "note": "Puerta aproximada de PA-91 hacia PA-111: el plano no dibuja su entrada. Se corrió el 30 de diciembre de 2026, porque donde estaba ahora es vacío."
     },
     {
       "level": "pa",
@@ -2166,16 +2139,16 @@
     {
       "level": "pa",
       "from": [
-        2.85,
-        56.73
+        4.45,
+        57.6
       ],
       "to": [
-        3.75,
-        56.73
+        4.45,
+        58.5
       ],
-      "width": 0.5,
+      "width": 0.7,
       "leaf": true,
-      "note": "Puerta aproximada de PA-110 hacia PA-71: el plano no dibuja su entrada (diciembre de 2026)."
+      "note": "Puerta aproximada de PA-110 hacia PA-111: el plano no dibuja su entrada. Se corrió el 30 de diciembre de 2026, porque donde estaba ahora es vacío."
     },
     {
       "level": "pa",
@@ -3202,6 +3175,89 @@
       "width": 0.4,
       "leaf": true,
       "note": "Dpto. electromecánica: se entra por el pasillo al SUM. Marcado por el usuario sobre el plano (29 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        2.45,
+        34.615
+      ],
+      "to": [
+        16.75,
+        34.615
+      ],
+      "width": 7.27,
+      "early": true,
+      "note": "Vacío sobre la entrada, la Sala de Prensa y el cajero: en planta alta no hay piso ahí. Marcado por el usuario sobre la vista 3D (30 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        2.45,
+        41.7
+      ],
+      "to": [
+        13.3,
+        41.7
+      ],
+      "width": 7,
+      "early": true,
+      "note": "Vacío sobre la entrada, la Sala de Prensa y el cajero: en planta alta no hay piso ahí. Marcado por el usuario sobre la vista 3D (30 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        2.45,
+        50.825
+      ],
+      "to": [
+        4.35,
+        50.825
+      ],
+      "width": 11.45,
+      "early": true,
+      "note": "Vacío sobre la entrada, la Sala de Prensa y el cajero: en planta alta no hay piso ahí. Marcado por el usuario sobre la vista 3D (30 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        4.3,
+        45.25
+      ],
+      "to": [
+        9.95,
+        45.25
+      ],
+      "width": 0.3,
+      "early": true,
+      "note": "Vacío sobre la entrada, la Sala de Prensa y el cajero: en planta alta no hay piso ahí. Marcado por el usuario sobre la vista 3D (30 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "from": [
+        16.95,
+        31
+      ],
+      "to": [
+        16.95,
+        38.2
+      ],
+      "width": 0.6,
+      "note": "Vacío sobre la entrada, la Sala de Prensa y el cajero: en planta alta no hay piso ahí. Marcado por el usuario sobre la vista 3D (30 de diciembre de 2026). Se saca también la baranda que daba al hall."
+    },
+    {
+      "level": "pb",
+      "from": [
+        15.7,
+        36.25
+      ],
+      "to": [
+        16.55,
+        36.25
+      ],
+      "width": 0.8,
+      "early": true,
+      "note": "Pilar suelto entre la entrada y el hall: no existe. Indicado por el usuario (30 de diciembre de 2026). Resto del dibujo."
     }
   ],
   "roof": {
@@ -5041,6 +5097,22 @@
         26.08
       ],
       "note": "Pilar del frente de CES: no va. Indicado por el usuario (diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "at": [
+        16.19,
+        36.21
+      ],
+      "note": "Vacío sobre la entrada, la Sala de Prensa y el cajero: en planta alta no hay piso ahí. Marcado por el usuario sobre la vista 3D (30 de diciembre de 2026)."
+    },
+    {
+      "level": "pb",
+      "at": [
+        16.19,
+        36.21
+      ],
+      "note": "Pilar suelto entre la entrada y el hall: no existe. Indicado por el usuario (30 de diciembre de 2026)."
     }
   ],
   "exterior": {
@@ -5747,6 +5819,66 @@
         67.4
       ],
       "note": "Cierra la esquina noroeste, donde el plano deja un hueco al lado del portón (28 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "rect": [
+        2.35,
+        30.75,
+        8.15,
+        30.9
+      ],
+      "note": "En el plano es maciza: no se convierte en frente vidriado aunque ahora dé al vacío (30 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "rect": [
+        4.45,
+        47.35,
+        4.85,
+        51.2
+      ],
+      "note": "En el plano es maciza: no se convierte en frente vidriado aunque ahora dé al vacío (30 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "rect": [
+        4.45,
+        46.25,
+        4.85,
+        47.4
+      ],
+      "note": "En el plano es maciza: no se convierte en frente vidriado aunque ahora dé al vacío (30 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "rect": [
+        4.45,
+        45.45,
+        8.55,
+        45.8
+      ],
+      "note": "En el plano es maciza: no se convierte en frente vidriado aunque ahora dé al vacío (30 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "rect": [
+        4.45,
+        54.55,
+        4.55,
+        56.55
+      ],
+      "note": "En el plano es maciza: no se convierte en frente vidriado aunque ahora dé al vacío (30 de diciembre de 2026)."
+    },
+    {
+      "level": "pa",
+      "rect": [
+        2.65,
+        56.65,
+        4.35,
+        56.8
+      ],
+      "note": "En el plano es maciza: no se convierte en frente vidriado aunque ahora dé al vacío (30 de diciembre de 2026)."
     }
   ],
   "plates": [
@@ -6020,6 +6152,58 @@
         7.6
       ],
       "note": "Vereda de Lavalle, caminable: une la salida de autos con la vereda de 9 de Julio (28 de diciembre de 2026)."
+    }
+  ],
+  "voidWalls": [
+    {
+      "level": "pa",
+      "rect": [
+        1.5,
+        30.6,
+        2.5,
+        57
+      ],
+      "note": "Estas paredes dan al vacío de la entrada pero son paredes enteras (el frente y las oficinas), no barandas."
+    },
+    {
+      "level": "pa",
+      "rect": [
+        1.5,
+        30.4,
+        11.75,
+        31
+      ],
+      "note": "Estas paredes dan al vacío de la entrada pero son paredes enteras (el frente y las oficinas), no barandas."
+    },
+    {
+      "level": "pa",
+      "rect": [
+        4.3,
+        46,
+        5.2,
+        57
+      ],
+      "note": "Estas paredes dan al vacío de la entrada pero son paredes enteras (el frente y las oficinas), no barandas."
+    },
+    {
+      "level": "pa",
+      "rect": [
+        1.5,
+        56.4,
+        4.7,
+        57
+      ],
+      "note": "Estas paredes dan al vacío de la entrada pero son paredes enteras (el frente y las oficinas), no barandas."
+    },
+    {
+      "level": "pa",
+      "rect": [
+        4.3,
+        45.2,
+        11.55,
+        46.6
+      ],
+      "note": "Estas paredes dan al vacío de la entrada pero son paredes enteras (el frente y las oficinas), no barandas."
     }
   ]
 }

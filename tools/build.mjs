@@ -746,6 +746,10 @@ for (const L of cfg.levels) {
     for (const c of components(off).comps) if (!c.border && c.cells.length * R * R < 40) for (const k of c.cells) if (!exterior.has(room[k]) && !outside[k]) slab[k] = 1;
     for (const o of cfg.openings || []) if (o.level === L.id && !o.under) for (let k = 0; k < N; k++) if (slab[k]) { const [x, y] = toWorld([(k % W) + 0.5, ((k / W) | 0) + 0.5]); if (x > o.rect[0] && x < o.rect[2] && y > o.rect[1] && y < o.rect[3]) slab[k] = 0; }
   }
+  // una tira de losa con vacío de los dos lados (la línea que separaba dos dobles alturas) no es piso
+  { const vd = (k) => k >= 0 && k < N && room[k] >= 0 && voidRooms.has(room[k]), hit = (k, s) => { for (let t = 1; t <= 6; t++) if (vd(k + s * t)) return true; return false; }, cut = [];
+    for (let k = 0; k < N; k++) if (slab[k] && !wallKeep[k] && !openKeep[k] && ((hit(k, 1) && hit(k, -1)) || (hit(k, W) && hit(k, -W)))) cut.push(k);
+    for (const k of cut) slab[k] = 0; }
   const footLoops = contours((k) => foot[k] === 1, footCells).map((l) => simplify(l, 1.5)).filter((l) => l.length >= 3 && area2(l) * R * R > 20);
 
   // --- caminable para ruteo (grilla 0.2 m, RLE por fila)
@@ -843,6 +847,7 @@ out.annotations = cfg.annotations || [];
 out.sills = (cfg.edges || []).filter((e) => e.glass && e.sill).map((e) => ({ level: e.level, from: e.from, to: e.to, h: e.sill })); // antepecho de un ventanal, si no es el de 0,9 m
 out.preferred = cfg.preferred || []; // recorridos habituales: el ruteo los prefiere (no bloquea nada)
 out.doorStyles = cfg.doorStyles || []; // puertas que no son de madera: "blanca" o "vidrio" (un punto en la bisagra)
+out.voidWalls = cfg.voidWalls || []; // paredes enteras que dan a un vacío (si no, lo que rodea un vacío es baranda)
 out.paint = cfg.paint || []; // paredes pintadas de otro color: un rectángulo y el color, hasta la altura del frente
 // config "openings": hueco del piso donde pasa una escalera o una rampa. "keep" es la orilla por donde se sale caminando (n, s, e, o): ahí no va baranda. "under": no hay hueco, es el pie de una escalera que ocupa el piso y no se atraviesa
 out.openings = cfg.openings || [];
