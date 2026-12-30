@@ -3864,7 +3864,9 @@
         "Dirección de Inteligencia Artificial",
         "DIA"
       ],
-      "src": "Recuadro verde de la caja de Adm. gral.; confirmado por el usuario (diciembre de 2026). Se entra por la puerta este de la caja (madera, a la altura de la Dirección), confirmado por el usuario con el video del recorrido."
+      "src": "Recuadro verde de la caja de Adm. gral.; confirmado por el usuario (diciembre de 2026). Se entra por la puerta este de la caja (madera, a la altura de la Dirección), confirmado por el usuario con el video del recorrido.",
+      "keywords": "marco rossi inteligencia artificial",
+      "note": "Te recibe Marco Rossi."
     },
     {
       "level": "pb",
@@ -4710,6 +4712,31 @@
         29.95
       ],
       "src": "Visto en el video del usuario del puesto (30 de diciembre de 2026). El tamaño es aproximado."
+    },
+    {
+      "level": "pb",
+      "id": "marco-rossi",
+      "kind": "host",
+      "list": false,
+      "name": "Marco Rossi",
+      "at": [
+        48.75,
+        38.4
+      ],
+      "face": -0.2,
+      "zone": [
+        48.15,
+        36.9,
+        53.4,
+        40.15
+      ],
+      "block": [
+        48.5,
+        38.15,
+        49,
+        38.65
+      ],
+      "src": "Marco Rossi recibe en la Dirección de IA. Nombre y pedido del usuario; aspecto según su foto y su video (30 de diciembre de 2026): figura simplificada, no un retrato."
     }
   ],
   "rename": {
